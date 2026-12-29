@@ -1,0 +1,1221 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{bm,graphicx,array}
+\usepackage[section]{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\allowdisplaybreaks
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+\hypersetup{
+  pdftitle={No Magnetic Field, However Strong, Can Lift the Energy Ceiling That Radiation Drag Sets for a Confined Charge},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{openquestion}{Open Question}[section]
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\bvec}[1]{\bm{#1}}
+\newcommand{\xvec}{\bvec{x}}
+\newcommand{\vvec}{\bvec{v}}
+\newcommand{\pvec}{\bvec{p}}
+\newcommand{\uvec}{\bvec{u}}
+\newcommand{\Evec}{\bvec{E}}
+\newcommand{\Bvec}{\bvec{B}}
+\newcommand{\Fvec}{\bvec{F}}
+\newcommand{\Jvec}{\bvec{J}}
+\newcommand{\Vvec}{\bvec{V}}
+\newcommand{\Avec}{\bvec{A}}
+\newcommand{\wvec}{\bvec{w}}
+\newcommand{\bhat}{\hat{\bvec{\beta}}}
+\newcommand{\that}{\hat{\bvec{t}}}
+\newcommand{\zhat}{\hat{\bvec{z}}}
+\newcommand{\xhat}{\hat{\bvec{x}}}
+\newcommand{\yhat}{\hat{\bvec{y}}}
+\newcommand{\betavec}{\bvec{\beta}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calI}{\mathcal{I}}
+\newcommand{\weff}{|\wvec_{\mathrm{eff}}|}
+\newcommand{\Prad}{P_{\mathrm{rad}}}
+\newcommand{\Eburn}{\calE_{\mathrm{burn}}}
+\newcommand{\ES}{E_{\mathrm{S}}}
+\newcommand{\BS}{B_{\mathrm{S}}}
+\newcommand{\Dlin}{\Delta_{\mathrm{lin}}}
+\newcommand{\gcurv}{\gamma_{\mathrm{curv}}}
+\newcommand{\Phihat}{\widehat{\Phi}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\arccoth}{\operatorname{arccoth}}
+\newcommand{\divsix}{\operatorname{div}_{6\mathrm{D}}}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Five laws of radiation reaction]{No Magnetic Field, However Strong, Can Lift the Energy Ceiling That Radiation Drag Sets for a Confined Charge}
+\author{Dave Goel}
+\subjclass[2020]{Primary 78A35; Secondary 83A05, 53A04, 81V10}
+\keywords{radiation reaction, Landau--Lifshitz equation, synchrotron radiation, curvature radiation, Hillas criterion, phase-space contraction, strong-field quantum electrodynamics, particle acceleration}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25747070}{December 29, 2026, 09:20 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/RVHCR.VLWKS}{mathpreprints.org/RVHCR.VLWKS}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+An accelerated charge radiates, and the radiation slows it down. How much energy can a charged particle reach in a bounded region, and what does the radiation do to its motion? We prove five laws for three-dimensional motion in prescribed electromagnetic fields. They concern three models: the Lorentz force with the dominant radiation drag, the full Landau--Lifshitz equation, and the drag reduced by the mean quantum factor of Ritus and Erber. (1)~With the dominant drag, a particle in a ball in which the electric field is bounded has an explicit energy ceiling that no magnetic field can lift, however strong it is. In the classical limit, some orbits come within a factor of 1.668 of this ceiling. (2)~With the same drag, an ultrarelativistic electron that is not losing energy in an ideal magnetohydrodynamic flow of speed at most $\beta c$ has a critical synchrotron photon energy of at most $158\,\Gamma\beta$~MeV, where $\Gamma=(1-\beta^2)^{-1/2}$. (3)~In every static magnetic field, the full Landau--Lifshitz equation cools a particle by an exact hyperbolic-cotangent law, which bounds its energy by the field met along the orbit, whatever the initial energy. (4)~The full Landau--Lifshitz flow strictly contracts six-dimensional phase-space volume wherever a vacuum field does not vanish. Di Piazza's solution for plane waves extends to an exact identity along the orbits in three-dimensional forward waves. (5)~The quantum factor $g(\chi)$ strictly decreases, while $\chi^{4/3}g(\chi)$ strictly increases to an explicit constant. Hence the equilibrium energy on a circle of fixed radius grows with the electric field $E_0$ as $E_0^{3/4}$ in strong fields, and not as $E_0^{1/4}$, and the ceiling (1) has quantum versions if the magnetic field or the curvature of the orbit is bounded. In 57,808 numerically integrated orbits, no law that applies is violated, and data from colliders, flares of the Crab Nebula, laser experiments and cosmic accelerators show the scales.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/RVHCR.VLWKS}{mathpreprints.org/RVHCR.VLWKS} and \href{https://github.com/david44hello/paper_radiation_reaction_five_laws/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 09:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25747070}{doi:10.5281/zenodo.25747070} (latest \href{https://doi.org/10.5281/zenodo.25747069}{25747069}) \textperiodcentered{} \href{https://github.com/david44hello/paper_radiation_reaction_five_laws/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_radiation_reaction_five_laws/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\label{sec:intro}
+
+When a relativistic charged particle is accelerated in a strong electromagnetic field, it radiates, and the radiation takes energy and momentum away from its motion~\cite{LandauLifshitz1975,Jackson1999,Gonoskov2022}. This radiation reaction sets limits in accelerator physics, in astrophysics, and in laser physics. It causes the multi-gigaelectronvolt synchrotron loss per turn in circular $e^\pm$ colliders such as LEP2 and FCC-ee~\cite{Assmann2005,Abada2019}. It matters for the PeV electrons of the Crab Nebula and the 20~TeV pulses of the Vela pulsar~\cite{LHAASO2021Crab,HESS2023Vela}, and for gamma-ray flares of the Crab Nebula with spectral peaks or cutoffs at 291--484~MeV, above the classical synchrotron burnoff scale of 158~MeV~\cite{Abdo2011,Tavani2011,Buehler2012,Mayer2013}. It damps the emittance of magnetized beams~\cite{Tamburini2010,Tamburini2011,BurtonNoble2014}, and it has been measured in collisions of electrons with the Astra-Gemini laser~\cite{Cole2018,Poder2018}. In astrophysics, these radiative ceilings directly constrain the ``how cosmic accelerators work'' half of one of the National Research Council's \emph{Eleven Science Questions for the New Century} (``How do cosmic accelerators work and what are they accelerating?'')~\cite{NRC2003Quarks}: unlike non-radiative magnetic confinement~\cite{Hillas1984,GoelHillas2026}, once radiation drag acts no magnetic field can lift the resulting energy ceiling, while astrophysical source identification and self-consistent plasma acceleration mechanisms remain open.
+
+The standard classical equation of motion with radiation reaction is that of Landau and Lifshitz (LL)~\cite[\S76]{LandauLifshitz1975}. Its exact solutions are known only for special fields: plane waves~\cite{DiPiazza2008}, constant uniform fields~\cite{Yaremko2013,Ekman2021}, longitudinal pulses on a radiation-free line~\cite{Ekman2021}, and some fields with enough symmetry to integrate by quadratures~\cite[\S III.A.1]{Kazinski2013}. In general three-dimensional fields that vary in space and time, few exact statements are known. In this paper we ask what holds for \emph{every} orbit in such fields. How much energy can a particle reach in a bounded region? How energetic are the photons that it emits? How fast does it cool? Does its motion contract phase space? And what changes when the emission becomes quantum mechanical?
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig1_hillas_curvature_law.pdf}
+\caption{(a)~The ceiling of Theorem~\ref{thm:hillas}(a), divided by $\gcurv$, against the ratio $\eta=\Dlin/\gcurv$, compared with the largest values in $22{,}500$ integrated orbits of Model~1 (no violation). The dashed line is the circle-plus-chord construction with finite loss; in the limit $\varepsilon_E\to0^+$ the ceiling lies less than a factor of $1.668$ above this construction. The squares show the largest values of the energy $\tilde\gamma$ of Theorem~\ref{thm:hillas}(b) in $4{,}500$ orbits of the full LL equation in time-dependent fields, for which Theorem~\ref{thm:hillas} makes no statement. (b)~Ten published operating or design modes of circular $e^\pm$ colliders and storage rings. All lie below the curvature scale of the ring, $\gcurv(R_{\mathrm{ring}})$, and LEP2 and FCC-ee reach $0.997$--$1.000$ of the scale $\gcurv(\rho)$ of their dipole magnets, as expected, because their loss comes from these magnets (Section~\ref{sec:rings}).}
+\label{fig:hillas}
+\end{figure}
+
+\subsection{The five laws in plain words}
+\label{sec:plain}
+
+We answer with five theorems for three models, which Section~\ref{sec:models} defines. \emph{Model~1} is the Lorentz force together with the dominant part of the radiation reaction, a drag against the velocity. \emph{Model~2} is the full LL equation. \emph{Model~3} is Model~1 with the drag multiplied by the mean quantum factor $g(\chi)$ of Ritus and Erber, where $\chi$ measures the field in the rest frame of the particle in units of the critical field of quantum electrodynamics. In all three models the fields are prescribed. The Lorentz factor $\gamma$ is the energy of the particle in units of $mc^2$.
+
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.2em,itemsep=3pt,topsep=3pt]
+\item \textbf{Energy ceiling (Theorem~\ref{thm:hillas}).} Let a particle of charge $q$ and mass $m$ move in a ball of radius $R$ in which the electric field is at most $E_0$. Two numbers set the scale:
+\[
+\Dlin=\frac{2|q|E_0R}{mc^2}\qquad\text{and}\qquad \gcurv=\Bigl(\frac{6\pi\varepsilon_0E_0R^2}{|q|}\Bigr)^{1/4}.
+\]
+The first is the gain in Lorentz factor along a diameter. The second is, in the relativistic classical regime, the Lorentz factor at which the drive balances the radiation loss on a circle of radius $R$. In Model~1, the Lorentz factor of every orbit has an explicit ceiling that depends only on these two numbers and on the initial energy. No magnetic field can lift it, however strong or complicated it is. The reason is geometric: a field that keeps the particle in the ball must bend its orbit, and bending costs energy. In the classical limit $\varepsilon_E=\tau_0|q|E_0/(mc)\to0^+$, where $\tau_0$ is the radiation-reaction time, at a fixed ratio of the two numbers and a fixed initial energy, the largest Lorentz factor that can be reached lies asymptotically between $\sqrt{\gcurv^2+\Dlin^2}$ and $1.668$ times this value. For the full LL equation, we prove a ceiling of this kind only in static uniform fields with $\varepsilon_E<1$, and it depends on a bound for the magnetic field. There a simpler argument gives a better bound (Remark~\ref{rem:thm1b_uniform}), so that this part shows only how the method carries over.
+
+\item \textbf{Photon energy (Theorem~\ref{thm:burnoff}).} Consider an ideal magnetohydrodynamic (MHD) field, in which $\Evec\cdot\Bvec=0$ and $|\Evec|\le\beta_{\mathrm{fl}}\,c|\Bvec|$ with $\beta_{\mathrm{fl}}<1$. It may vary in space and time. In Model~1, whenever a moving particle feels a transverse force and is not losing energy, its critical synchrotron photon energy $\hbar\omega_c$ satisfies
+\[
+\beta^2\hbar\omega_c\le\Eburn\,\Gamma_{\mathrm{fl}}\beta_{\mathrm{fl}},\qquad \Eburn=\frac94\,\frac{mc^2}{\alpha_q},
+\]
+where $\beta$ is its speed in units of $c$ and $\Gamma_{\mathrm{fl}}$ is the Lorentz factor of the flow. The same holds for a weighted mean over any time interval in which the particle does not lose energy in total. For electrons $\Eburn$ is about $158$~MeV, for protons about $289$~GeV. Emission above the ceiling therefore needs a field that is not ideal, a faster flow, or a particle that is cooling. For the full LL equation, a similar ceiling with an explicit extra term holds if the electric field is constant along the orbit.
+
+\item \textbf{Cooling (Theorem~\ref{thm:cooling}).} In every static magnetic field, the full LL equation gives
+\[
+\gamma(t)=\coth\bigl(\arccoth\gamma_0+\calI_B(t)\bigr)\qquad(\gamma_0>1),
+\]
+where $\calI_B(t)$ is, up to a constant, the time integral of the squared transverse magnetic field along the orbit. Hence $\gamma(t)\le\coth\calI_B(t)$, whatever the initial energy. The integral does depend on the orbit, and we give an example in which the particle that starts with more energy ends with less. In Model~1 in a ball without electric field, a particle that has travelled a distance $L>2R$ has a Lorentz factor below an explicit function of $L$, $R$, and the classical radius of the particle. The magnetic field does not enter this bound.
+
+\item \textbf{Phase space (Theorem~\ref{thm:phase_lc}).} In a vacuum field, the full LL flow contracts six-dimensional phase-space volume strictly wherever the field is not zero, even where $|\Evec|>c|\Bvec|$, and we give an explicit rate. In a static vacuum magnetic field, a small volume around an orbit has been multiplied after a time $t$ by at most $(\gamma(t)/\gamma(0))^4$. In forward waves, whose transverse fields satisfy $c\Bvec_\perp=\zhat\times\Evec_\perp$ along the orbit, with any dependence on space and time and also with longitudinal components, Di~Piazza's solution for plane waves~\cite{DiPiazza2008} becomes an exact identity along each orbit. It is no longer a solution in closed form, because the field must be evaluated along the orbit.
+
+\item \textbf{Quantum radiation (Theorem~\ref{thm:qed}).} The factor $g(\chi)$ decreases strictly from $g(0)=1$, whereas $\chi^{4/3}g(\chi)$ increases strictly to $16\,\Gamma(2/3)/(27\cdot3^{1/3})\approx0.5564$. This has three consequences in Model~3. On a circle of fixed radius with a constant tangential drive there is exactly one equilibrium energy, which grows like $E_0^{1/4}$ in the relativistic classical regime and like $E_0^{3/4}$ in the strong-field quantum regime. In a purely magnetic corner of radius $\delta$ and fixed angle, entered at a fixed energy, the loss is at most of order $\delta^{1/3}$, so that very sharp corners cost almost nothing, whereas the classical loss grows until the particle stops. Finally, the ceiling (1) holds in quantum form if the magnetic field or the curvature of the orbit is bounded.
+\end{enumerate}
+
+Section~\ref{sec:statements} states the theorems in full, Section~\ref{sec:lemma0} proves the geometric lemma behind the first, third, and fifth, and Appendices~\ref{app:proof1}--\ref{app:proof5} contain the proofs. Section~\ref{sec:numerics} compares the laws with simulated orbits and with published data. Three limits of the results should be said at once. The ceiling (1) for arbitrary magnetic fields is a theorem about Model~1, and for the full LL equation in nonuniform fields it is open (Open Question~\ref{oq:inhom_ll}). Model~3 contains the mean radiated power only, and with random emission of single photons a particle can pass a ceiling of the mean model. And the fields are prescribed, so that the action of the particles on the fields is not included.
+
+\subsection{What was known, and what is new}
+\label{sec:known}
+
+\begin{table}[!t]
+\centering
+\caption{What was known, and what this paper proves.}
+\label{tab:known}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{6.7cm}>{\raggedright\arraybackslash}p{7.05cm}@{}}
+\toprule
+ & \textbf{Known before} & \textbf{Proved here} \\
+\midrule
+\textbf{Law 1:} energy & Limits without radiation~\cite{Hillas1984,GoelHillas2026}; estimates that balance drive and radiation loss for assumed field shapes~\cite{Aharonian2002,Medvedev2003,PtitsynaTroitsky2010}, with $\gcurv$ in~\cite[Eq.~(6)]{Aharonian2002}; the total curvature of a curve in a ball~\cite{Chakerian1962,Chakerian1964,BuckSimon2007,Sullivan2008} & A ceiling for every orbit in a ball and every magnetic field, with explicit constants, in the classical limit sharp at both ends and within a factor of $1.668$ in between (Model~1); a transfer to the full LL equation in static uniform fields of bounded strength \\
+\textbf{Law 2:} photons & The scale $\frac94mc^2/\alpha\approx158$~MeV from estimates in uniform fields~\cite{Guilbert1983,deJager1992}; simulations in which nonideal fields pass it~\cite{Uzdensky2011,Cerutti2013} & A ceiling in all ideal-MHD fields with $|\Evec|/(c|\Bvec|)\le\beta_{\mathrm{fl}}<1$ while the energy does not fall, at each moment and in the mean, with cases of equality; the three ways to pass it (Model~1); versions for the full LL equation if $\Evec$ is constant along the orbit \\
+\textbf{Law 3:} cooling & The $\coth$ law in uniform fields~\cite{LandauLifshitz1975}; the rate of loss in a static dipole field~\cite{LoboHarko2026}; in the ultrarelativistic approximation, a final energy bounded independently of the initial one~\cite{Medvedev2003} & The $\coth$ law at every energy in every static magnetic field; a ceiling in a ball without electric field that does not depend on $\Bvec$, and a bound on the path length above a given supercritical energy (Model~1) \\
+\textbf{Law 4:} phase space & The divergence of the LL flow for every velocity, and contraction in vacuum without a strict rate~\cite{Tamburini2010,Tamburini2011}; cancellations to first order in $\tau_0$ in the kinetic theory~\cite{BurtonNoble2014}; the exact solution in plane waves~\cite{DiPiazza2008} & An explicit strictly negative bound; the law for the volume in magnetic fields; a criterion for the sign of sources; the identity along orbits in three-dimensional forward waves \\
+\textbf{Law 5:} quantum & The factor $g$, its asymptote, and the growth of the radiated power~\cite{Erber1966,Ritus1985},~\cite[Eqs.~(20)--(21)]{Blackburn2020}; the exponent $3/4$ in a rotating field~\cite[after Eq.~(78)]{Gonoskov2022} & Self-contained proofs of both monotonicities; one equilibrium at each prescribed radius, with controlled limits; the corner law; two ceilings in a ball \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:known} lists the earlier results next to ours, and Figure~\ref{fig:hillas} shows the first law. Several of our proofs start from known facts. The first inequality of Lemma~\ref{lem:ball_curv} is due to Chakerian. The divergence identity~\eqref{eq:div6d} in Theorem~\ref{thm:phase_lc}(a) is that of Tamburini et al., and their vacuum inequality already contains the positive transverse remainder on which our strict bound rests. The high-$\chi$ limit of $g$ is textbook knowledge, and the coefficient of the $E_0^{3/4}$ law agrees with that in~\cite{Gonoskov2022} for a rotating field.
+
+During the preparation and submission of this manuscript, we learned that Aharonian et al.~\cite{Aharonian2002}, Medvedev~\cite{Medvedev2003}, Ptitsyna and Troitsky~\cite{PtitsynaTroitsky2010}, and Tamburini et al.~\cite{Tamburini2010,Tamburini2011} had also derived limits of this kind. Our results go farther: they turn estimates for assumed field shapes into proven ceilings for every orbit under the dominant drag, and they give the contraction of phase space an explicit rate. Specifically, in~\cite{Aharonian2002,PtitsynaTroitsky2010} the maximal energy is the smaller of two estimates, one from the size of the source and one from the balance between drive and radiation loss, where the loss by curvature radiation is that for field lines whose curvature radius is about the size of the source. Theorem~\ref{thm:hillas}(a) assumes no shape of the field. An orbit may also run along a diameter, and then the smaller of the two numbers is not a limit; in our ceiling the two scales add up. Medvedev integrates the ultrarelativistic rate of loss across a magnetic region and finds a critical energy that no particle exceeds when it leaves, however large its initial energy. Theorem~\ref{thm:cooling}(a) contains the exact form of this statement, for every energy and for the full LL equation. Medvedev also combines such limits with the criterion of Hillas and obtains a relation between energy and size in which the magnetic field no longer appears, with the cube of the energy proportional to the size. Theorem~\ref{thm:cooling}(b) proves a ceiling with this scaling in Model~1 from the length of the orbit alone. Tamburini and coworkers derive the exact divergence of the LL flow in phase space. By Maxwell's equations, its terms with field derivatives reduce to the charge and current densities, which vanish in vacuum, and the remaining terms contract phase space at every velocity. Theorem~\ref{thm:phase_lc}(a) builds on their identity and adds the explicit rate, the volume law in magnetic fields, and the criterion for sources. Their work goes farther in another direction, since it treats the entropy of the kinetic equation and applies it in plasma simulations.
+
+\section{Conventions and the three models}
+\label{sec:models}
+
+We work in SI units throughout, with charge $q \in \R\setminus\{0\}$, rest mass $m > 0$, speed of light $c > 0$, vacuum permittivity $\varepsilon_0 > 0$, and reduced Planck constant $\hbar > 0$. The derived physical constants are
+\begin{equation}
+\label{eq:constants}
+r_q \equiv \frac{q^2}{4\pi\varepsilon_0 m c^2}, \qquad
+\tau_0 \equiv \frac{2 r_q}{3 c}, \qquad
+\alpha_q \equiv \frac{q^2}{4\pi\varepsilon_0 \hbar c}, \qquad
+\lambda_C \equiv \frac{\hbar}{mc}, \qquad
+\ES \equiv \frac{m^2 c^3}{|q|\hbar}, \qquad
+\BS \equiv \frac{\ES}{c},
+\end{equation}
+satisfying $r_q = \alpha_q \lambda_C$. We use the Minkowski metric $\eta_{\mu\nu} = \mathrm{diag}(+1,-1,-1,-1)$, coordinates $x^\mu = (ct,\xvec)$, proper time $\dd\tau = \dd t/\gamma$, 4-velocity $u^\mu = \gamma(c,\vvec)$ ($u_\mu u^\mu = c^2$), dimensionless 3-velocity $\betavec = \vvec/c$ ($|\betavec|<1$, $\beta = |\betavec|$), Lorentz factor $\gamma = (1-\beta^2)^{-1/2} = \sqrt{1+|\uvec|^2} \ge 1$, dimensionless 3-momentum $\uvec = \pvec/(mc) = \gamma\betavec$, and $\pvec = \gamma m\vvec$. Relativistic mass-shell kinematics implies identically
+\begin{equation}
+\label{eq:mass_shell}
+\frac{\dd\gamma}{\dd t} = \frac{\vvec\cdot\dot{\pvec}}{m c^2} = \betavec\cdot\dot{\uvec}.
+\end{equation}
+
+In SI units, the electromagnetic field tensor has components $F^{0i} = -E_i/c$, $F^{i0} = E_i/c$, $F^{ij} = -\epsilon_{ijk}B_k$, and the Lorentz 4-force is $f^\mu \equiv q F^{\mu\nu} u_\nu = q\gamma(\Evec\cdot\betavec,\, \Fvec_L)$ with $\Fvec_L \equiv \Evec + \betavec\times(c\Bvec)$. Defining the nonnegative frame-dependent effective transverse field magnitude
+\begin{equation}
+\label{eq:weff}
+\weff \equiv \sqrt{|\Fvec_L|^2 - (\Evec\cdot\betavec)^2} \ge 0,
+\end{equation}
+direct expansion yields the Lorentz invariant $-f_\mu f^\mu = q^2\gamma^2\weff^2$ (so $\gamma\weff$ is Lorentz invariant). Whenever $\betavec \neq \mathbf{0}$, writing $\hat{\betavec} = \betavec/\beta$, $E_\parallel = \Evec\cdot\bhat$, $\Evec_\perp = \Evec - E_\parallel\bhat$, and $\wvec \equiv \Evec_\perp + \betavec\times(c\Bvec) \perp \betavec$ gives $\weff^2 = \gamma^{-2} E_\parallel^2 + |\wvec|^2$; at $\betavec=\mathbf{0}$, $\weff = |\Evec|$. The classical Larmor power diagnostic is
+\begin{equation}
+\label{eq:Prad}
+\Prad \equiv \tau_0 \frac{q^2}{m}\gamma^2\weff^2 \ge 0.
+\end{equation}
+
+Every theorem below is stated for one of three models on a time interval $[t_0, t_1]$. Each of them is consistent with the mass shell, which means that~\eqref{eq:mass_shell} holds along every solution.
+\begin{description}[leftmargin=*,itemsep=3pt]
+\item[Model~1 (Lorentz force with the dominant radiation drag)]
+\begin{equation}
+\label{eq:model1}
+\frac{\dd\pvec}{\dd t} = q(\Evec + \vvec\times\Bvec) - \frac{\Prad}{c^2}\vvec
+\quad \Longrightarrow \quad
+\frac{\dd\gamma}{\dd t} = \frac{q}{mc}\Evec\cdot\betavec - \beta^2\frac{\Prad}{mc^2}.
+\end{equation}
+Because the drag is collinear with $\vvec$, \eqref{eq:model1} satisfies \eqref{eq:mass_shell} identically at every $\pvec\in\R^3$, including rest ($\betavec=\mathbf{0}$, where $\dot\gamma = 0$). We assume $\xvec \in C^2([t_0,t_1];\R^3)$, $\pvec \in C^1([t_0,t_1];\R^3)$, and $(\Evec,\Bvec)$ continuous along $(\xvec(t),t)$.
+\item[{Model~2 (full covariant Landau--Lifshitz equation~\cite[\S76]{LandauLifshitz1975})}]
+\begin{equation}
+\label{eq:model2_cov}
+m\frac{\dd u^\mu}{\dd\tau} = q F^{\mu\nu}u_\nu + \tau_0 q\left[\frac{\dd F^{\mu\nu}}{\dd\tau}u_\nu + \frac{q}{m}F^{\mu\alpha}F_{\alpha\nu}u^\nu + \frac{q}{mc^2}(F_{\alpha\beta}u^\beta)(F^{\alpha\gamma}u_\gamma)u^\mu\right],
+\end{equation}
+whose exact 3-vector momentum form is $\frac{\dd\pvec}{\dd t} = q\Fvec_L + \Fvec_{\mathrm{LL,deriv}} + \Fvec_{\mathrm{LL,quad}}$, where
+\begin{align}
+\Fvec_{\mathrm{LL,deriv}} &= \tau_0 q\gamma\left(\frac{\dd\Evec}{\dd t} + \betavec\times c\frac{\dd\Bvec}{\dd t}\right), \qquad \frac{\dd}{\dd t} \equiv \partial_t + \vvec\cdot\nabla, \label{eq:FLL_deriv}\\
+\Fvec_{\mathrm{LL,quad}} &= \tau_0\frac{q^2}{mc}\left[\Evec(\Evec\cdot\betavec) + \Fvec_L\times(c\Bvec) - \gamma^2\weff^2\betavec\right]. \label{eq:FLL_quad}
+\end{align}
+Equation~\eqref{eq:model2_cov} satisfies $u_\mu \dot{u}^\mu = 0$ identically. We assume $(\Evec,\Bvec)\in C^1(\Omega\times[t_0,t_1];\R^6)$ on an open spatial domain $\Omega\subset\R^3$ for trajectory identities and $(\Evec,\Bvec)\in C^2(\Omega\times[t_0,t_1];\R^6)$ whenever a $C^1$ 6D phase-space flow Jacobian is differentiated (Theorem~\ref{thm:phase_lc}(a)(ii)).
+\item[Model~3 (dominant drag with the mean quantum factor)]
+\begin{equation}
+\label{eq:model3}
+\frac{\dd\pvec}{\dd t} = q(\Evec + \vvec\times\Bvec) - g(\chi)\frac{\Prad}{c^2}\vvec
+\quad \Longrightarrow \quad
+\frac{\dd\gamma}{\dd t} = \frac{q}{mc}\Evec\cdot\betavec - \beta^2 g(\chi)\frac{\Prad}{mc^2},
+\end{equation}
+where $\chi \equiv \gamma\weff/\ES \ge 0$ is the Lorentz-invariant quantum nonlinearity parameter and $g(\chi)$ is the exact Ritus--Erber quantum synchrotron Gaunt factor~\cite{Erber1966,Ritus1985,Blackburn2020} defined in Theorem~\ref{thm:qed}. As in Model~1, we assume $\xvec \in C^2([t_0,t_1];\R^3)$, $\pvec \in C^1([t_0,t_1];\R^3)$, and $(\Evec,\Bvec)$ continuous along $(\xvec(t),t)$.
+\end{description}
+
+\subsection{Further symbols in the theorems}
+\label{sec:symbols}
+
+We write $v=|\vvec|$. Along an orbit with $v>0$, $s$ is the arc length, $\that=\vvec/v$ is the unit tangent, and $\kappa(s)=|\dd\that/\dd s|$ is the curvature. The magnetic field is split like the electric field, $B_\parallel=\Bvec\cdot\bhat$ and $\Bvec_\perp=\Bvec-B_\parallel\bhat$, and $E_\perp$, $B_\perp$ are the lengths of $\Evec_\perp$, $\Bvec_\perp$. We write $B_R$ for the open ball of radius $R$ about the origin. The drive is tangential and favorable if $\sgn(q)\,\Evec\cdot\that=E_0$, so that the electric force has the largest possible strength and points along the velocity. Step~7 of the proof of Theorem~\ref{thm:hillas}(a) in Appendix~\ref{app:proof1} constructs the circle-plus-chord orbit and its smoothing clearance $\delta$. In Theorem~\ref{thm:hillas}(b), $\tilde\gamma_{\max}$ is the maximum of $\tilde\gamma(t)$ on $[t_0,t_1]$, and $\beta_*=(1-\gamma_*^{-2})^{1/2}$. In Theorem~\ref{thm:burnoff}(2)(c), $\gamma_{\mathrm{eq}}(B,\beta_{\mathrm{fl}})$ is the smallest Lorentz factor from which on the given $\beta_z$ is real. In Theorem~\ref{thm:qed}, $K_\nu$ is the modified Bessel function of the second kind, and $\Delta\gamma_{\mathrm{corner}}$ is the loss in Lorentz factor between the entry and the exit of the corner. The symbol $\Gamma$ with a number as its argument, as in $\Gamma(2/3)$, is the gamma function; otherwise $\Gamma$, $\Gamma_0$, and $\Gamma_{\mathrm{fl}}$ are Lorentz factors.
+
+\section{The five theorems}
+\label{sec:statements}
+
+Each theorem can be read with Section~\ref{sec:models} and the definitions in Theorem~\ref{thm:hillas}. Let $\overline{B_R} = \{\xvec\in\R^3 : |\xvec|\le R\}$ ($R>0$), $(a)_+ \equiv \max(a,0)$, $\gamma_0 \equiv \gamma(t_0)\ge 1$, and $\gamma_{\max} \equiv \max_{t\in[t_0,t_1]}\gamma(t)$.
+
+\begin{theorem}[Exact 3D Radiative Hillas--Curvature Law]
+\label{thm:hillas}
+Define the strictly increasing $C^2$ bijection $\Phihat: [1,\infty)\to[0,\infty)$ by $\Phihat(\gamma) \equiv \gamma^4\beta^5 = (\gamma^2-1)^{5/2}/\gamma$ (with $\Phihat^{-1}$ continuous on $[0,\infty)$ and $C^2$ on $(0,\infty)$).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item \emph{Model~1 (uniformly independent of any a priori magnetic-field bound).} Let $(\xvec(t),\pvec(t))$ solve Model~1~\eqref{eq:model1} on $[t_0,t_1]$ with $\xvec(t)\in\overline{B_R}$ and $|\Evec(\xvec(t),t)|\le E_0$, with no a priori bound on $\Bvec$. If $E_0 = 0$, then $\gamma(t)$ is non-increasing and $\gamma_{\max} = \gamma_0$. If $E_0 > 0$, define the linear potential gain $\Dlin \equiv \frac{2|q|E_0 R}{mc^2}$ and the mass- and $c$-independent curvature scale $\gcurv \equiv \bigl(\frac{3(4\pi\varepsilon_0)E_0 R^2}{2|q|}\bigr)^{1/4}$. Then
+\begin{equation}
+\label{eq:thm1a}
+\gamma_{\max} \;\le\; \inf_{\Lambda > 1}\left\{\max\!\left(\gamma_0,\;\Phihat^{-1}(\Lambda\gcurv^4)\right) + \Dlin\frac{2\Lambda}{\Lambda + \sqrt{\Lambda(\Lambda - 1)}}\right\}.
+\end{equation}
+Let $\varepsilon_E \equiv \tau_0|q|E_0/(mc)$. In the classical limit $\varepsilon_E \to 0^+$ under favorable tangential drive $E_0$, the ratio of the bound~\eqref{eq:thm1a} to the realized $\gamma_{\max}$ converges to $1$ both at steady state on a boundary circular orbit of radius $R$ ($\Dlin/\gcurv\to 0^+$) and from rest along a straight diameter of length $2R$ ($\Dlin\to\infty$, $\Dlin/\gcurv\to\infty$). Moreover, in the relativistic classical limit $\varepsilon_E \to 0^+$ at fixed $\eta \equiv \Dlin/\gcurv \in (0,\infty)$ (since $\varepsilon_E = \eta^2/(4\gcurv^2)$, fixed $\eta$ and $\varepsilon_E\to 0^+$ force $\gcurv \to \infty$ and $\Dlin = \eta\gcurv \to \infty$, so any fixed $\gamma_0$ satisfies $\gamma_0/\gcurv \to 0$), a constructive $C^\infty$-admissible circle-plus-chord orbit strictly inside $B_R$ (with smoothing clearance $\delta = \delta(\varepsilon_E) \to 0^+$, e.g., $\delta = \sqrt{\varepsilon_E}$, attaining peak Lorentz factor $\gamma_{\max}^*$) satisfies $\liminf_{\varepsilon_E\to 0^+}\gamma_{\max}^*/\gcurv \ge \sqrt{1+\eta^2}$, establishing global tightness of~\eqref{eq:thm1a} within a factor $< 1.668$ across all $\eta \in (0,\infty)$.
+
+\item \emph{Model~2 (exact non-asymptotic full-LL ceiling in static uniform fields).} Let $(\xvec(t),\pvec(t))$ solve Model~2~\eqref{eq:model2_cov} in $\overline{B_R}$ in static spatially uniform fields $(\Evec,\Bvec)$ with $|\Evec|\le E_0$, $|\Bvec|\le B_0$, $\varepsilon_E = \tau_0|q|E_0/(mc) < 1$, and $\varepsilon_B \equiv \tau_0|q|B_0/m$. Define the Schott-renormalized energy $\tilde\gamma(t) \equiv \gamma(t) - \tau_0\frac{q}{mc}\Evec\cdot\uvec(t)$ (satisfying $(1-\varepsilon_E)\gamma \le \tilde\gamma \le (1+\varepsilon_E)\gamma$), $A \equiv 1 + \varepsilon_E + \varepsilon_B$, $\calE_{\mathrm{eff}} \equiv \frac{|q|E_0}{mc^2}(1 + \varepsilon_E^2 + \varepsilon_B^2)$, and $\Phi(\gamma) \equiv \gamma(\gamma^2-1)^{3/2} = \gamma^4\beta^3$. If $E_0 = 0$, then $\gamma_{\max} = \gamma_0$. If $E_0 > 0$, define $\kappa_D(\gamma) \equiv \frac{\varepsilon_E|q|c B_0}{\gamma^3 mc^2\beta^2}$. For every threshold $\tilde\gamma_* > \max(\tilde\gamma(t_0),\,1+\varepsilon_E)$ such that $\gamma_* \equiv \tilde\gamma_*/(1+\varepsilon_E) > 1$ satisfies both $\eta_* \equiv 1 - \kappa_D(\gamma_*)R > 0$ and $\Lambda_{\mathrm{eff}}(\gamma_*) \equiv \frac{2 r_q(1-\varepsilon_E)\eta_*^2\Phi(\gamma_*)}{3 A^2 \calE_{\mathrm{eff}} R^2} > 1$,
+\begin{equation}
+\label{eq:thm1b}
+(1-\varepsilon_E)\gamma_{\max} \;\le\; \tilde\gamma_{\max} \;\le\; \tilde\gamma_* + \frac{2\calE_{\mathrm{eff}} R}{\eta_*}\cdot\frac{2\Lambda_{\mathrm{eff}}}{\Lambda_{\mathrm{eff}} + \sqrt{\Lambda_{\mathrm{eff}}(\Lambda_{\mathrm{eff}}-1)}}.
+\end{equation}
+Taking the infimum over admissible $\tilde\gamma_*$ gives an exact non-asymptotic full-LL ceiling valid for both $q>0$ and $q<0$. Using $\kappa_D(\gamma_*)R = \varepsilon_B\Dlin/(2\gamma_*^3\beta_*^2) = \varepsilon_B\sqrt{\varepsilon_E}\,\gcurv^2/(\gamma_*^3\beta_*^2) \le \varepsilon_B\sqrt{\varepsilon_E}/\gcurv$ (with equality iff $B_0=0$) for all $\gamma_* > \Phi^{-1}(\gcurv^4)$, the ratio of the resulting $\gamma_{\max}$ ceiling (i.e., the infimum of~\eqref{eq:thm1b} divided by $1-\varepsilon_E$) to~\eqref{eq:thm1a} (with $\Phihat(\gamma)=\gamma^4\beta^5$ replaced by $\Phi(\gamma)=\gamma^4\beta^3$) converges to $1$ as $\varepsilon_E,\varepsilon_B\to 0^+$ whenever $\varepsilon_B\sqrt{\varepsilon_E}/\gcurv \to 0$ (in particular whenever $\gcurv$ is bounded away from $0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact 3D Synchrotron-Burnoff Ceiling, Full-LL Corollary, and Escape Alternatives]
+\label{thm:burnoff}
+Define the instantaneous critical synchrotron energy diagnostic $\hbar\omega_c(t) \equiv \frac{3}{2}\hbar\frac{|q|}{mc}\gamma(t)^2\weff(t)$ and the universal species burnoff energy $\Eburn \equiv \frac{9}{4}\frac{mc^2}{\alpha_q}$ ($\approx 157.56\text{ MeV}$ for $e^\pm$, $\approx 289.3\text{ GeV}$ for protons).
+\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=2pt]
+\item \emph{Exact pointwise $\gamma$-cancellation identity (Model~1, signed $q$).} Along any Model~1 trajectory on $[t_1,t_2]$,
+\begin{equation}
+\label{eq:burnoff_id}
+\begin{aligned}
+\weff(t)\,\beta(t)^2\,\hbar\omega_c(t)
+&\;=\; \frac{9}{4\alpha_q}\frac{mc}{|q|}\bigl(\beta(t)^2\Prad(t)\bigr) \\
+&\;=\; \Eburn\!\left[\sgn(q)\,\Evec(t)\cdot\betavec(t) - \frac{mc}{|q|}\frac{\dd\gamma}{\dd t}\right].
+\end{aligned}
+\end{equation}
+\item \emph{Exact ideal-MHD ceilings (Model~1).} Suppose the arbitrary time-varying 3D field satisfies $\Evec\cdot\Bvec = 0$ and $|\Evec| \le \beta_{\mathrm{fl}} c|\Bvec|$ along the trajectory for some $\beta_{\mathrm{fl}}\in[0,1)$, with $\Gamma_{\mathrm{fl}} \equiv (1-\beta_{\mathrm{fl}}^2)^{-1/2}$. Then:
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item At every $t\in[t_1,t_2]$ with $\dot\gamma(t)\ge 0$, $\weff(t)\beta(t)^2\hbar\omega_c(t) \le \Eburn\Gamma_{\mathrm{fl}}\beta_{\mathrm{fl}}\weff(t)$; thus $\beta(t)^2\hbar\omega_c(t) \le \Eburn\Gamma_{\mathrm{fl}}\beta_{\mathrm{fl}}$ whenever $\weff(t)>0$ and $\beta(t)>0$.
+\item Over any interval $[t_1,t_2]$ with $\gamma(t_2)\ge\gamma(t_1)$ (including any phase-space-periodic cycle),
+\begin{equation}
+\label{eq:burnoff_avg}
+\int_{t_1}^{t_2}\weff(t)\beta(t)^2\hbar\omega_c(t)\dd t \;\le\; \Eburn\Gamma_{\mathrm{fl}}\beta_{\mathrm{fl}}\int_{t_1}^{t_2}\weff(t)\dd t.
+\end{equation}
+\item For $\beta_{\mathrm{fl}} \in (0,1)$ and $B > 0$ (setting $\varepsilon_B \equiv \tau_0|q|B/m$), equality in~(a) is attained in uniform crossed fields $\Evec = E\yhat$, $c\Bvec = cB\zhat$ ($E = \beta_{\mathrm{fl}}cB$) at $\beta_x = \beta_{\mathrm{fl}}$, $\beta_y = \sgn(q)\frac{\beta_{\mathrm{fl}}\Gamma_{\mathrm{fl}}^2}{\varepsilon_B(\gamma^2-1)}$, $\beta_z = \pm\sqrt{\Gamma_{\mathrm{fl}}^{-2} - \gamma^{-2} - \beta_y^2}$ ($\dot\gamma = 0$) for every $\gamma \ge \gamma_{\mathrm{eq}}(B,\beta_{\mathrm{fl}}) > \Gamma_{\mathrm{fl}}$, with $\beta^2 = 1-\gamma^{-2}\to 1$ as $\gamma\to\infty$ (at the endpoint $\beta_{\mathrm{fl}}=0$, $E=0$ yields trivial equality $0=0$ at rest or when $\weff=0$, while no state satisfies $\dot\gamma\ge 0$, $\weff>0$, and $\beta>0$).
+\end{enumerate}
+\item \emph{Full covariant LL corollary ($\beta$-free in ideal-MHD fields).} Under Model~2~\eqref{eq:model2_cov} in ideal-MHD fields ($\Evec\cdot\Bvec=0$, $|\Evec|\le\beta_{\mathrm{fl}}c|\Bvec|$):
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item Whenever $\frac{\dd\Evec}{\dd t} = \mathbf{0}$ along the trajectory (for arbitrary $\Bvec(\xvec,t)$, with no $\varepsilon_E<1$ restriction), at every instant with $\dot\gamma\ge 0$ (and $\weff$-weighted over any interval with $\gamma(t_2)\ge\gamma(t_1)$),
+\begin{equation}
+\label{eq:burnoff_ll}
+\weff\,\hbar\omega_c \;\le\; \left(\Eburn\Gamma_{\mathrm{fl}}\beta_{\mathrm{fl}} + \frac{3}{2}mc^2\frac{|\Evec|}{\ES}\right)\weff.
+\end{equation}
+\item In static uniform fields ($\frac{\dd\Evec}{\dd t}=\frac{\dd\Bvec}{\dd t}=\mathbf{0}$, $|\Evec|\le E_0$, $|\Bvec|\le B_0$, $\varepsilon_E=\tau_0|q|E_0/(mc)<1$, $\varepsilon_B=\tau_0|q|B_0/m$), at every instant with $\dot{\tilde\gamma}\ge 0$ (and $\weff$-weighted over any interval with $\tilde\gamma(t_2)\ge\tilde\gamma(t_1)$), $\weff\,\hbar\omega_c \le \Eburn\Gamma_{\mathrm{fl}}\beta_{\mathrm{fl}}\frac{1+\varepsilon_B^2}{1-\varepsilon_E}\weff$.
+\end{enumerate}
+\item \emph{Non-ideal invariant floor and three burnoff-escape alternatives (Model~1).} For arbitrary 3D fields under Model~1 with Lorentz invariants $\calF = c^2|\Bvec|^2 - |\Evec|^2$, $\calG = \Evec\cdot(c\Bvec)$, and minimal invariant electric field $E_* \equiv \sqrt{(\sqrt{\calF^2+4\calG^2}-\calF)/2} > 0$, we have $\weff \ge E_*/\gamma$, permitting $|\Evec\cdot\betavec|/\weff$ to grow linearly in $\gamma$ along low-$\weff$ channels (with $\beta^2\hbar\omega_c \le \gamma\beta\frac{|\Evec|}{E_*}\Eburn$ whenever $\dot\gamma\ge 0$). Conversely, under Model~1, fixing any reference speed $\beta_0\in[0,1)$ ($\Gamma_0=(1-\beta_0^2)^{-1/2}$): if $\beta(t)^2\hbar\omega_c(t) > \Eburn\Gamma_0\beta_0$ instantaneously (with $\weff(t)>0,\beta(t)>0$), or if the $\weff$-weighted mean over $[t_1,t_2]$ (with $\int_{t_1}^{t_2}\weff\dd t > 0$) exceeds $\Eburn\Gamma_0\beta_0$, then at least one of the following (possibly overlapping) alternatives must hold (at $t$, or on a subset of $[t_1,t_2]$): (i)~non-ideal or null/electric-dominated fields ($\Evec\cdot\Bvec\neq 0$ or $|\Evec|\ge c|\Bvec|$); (ii)~ideal-MHD bulk flow with $|\Evec|/(c|\Bvec|) > \beta_0$ (quantifying $\Gamma_{\mathrm{fl}}\beta_{\mathrm{fl}} \ge \beta^2\hbar\omega_c/\Eburn$ whenever $\dot\gamma\ge 0$, or over a net-gaining interval); or (iii)~cooling ($\dot\gamma(t)<0$ instantaneously, or net cooling $\gamma(t_2)<\gamma(t_1)$ over the interval).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Initial-Energy-Independent Cooling Envelopes and Closed-Form Geometric Cooling]
+\label{thm:cooling}\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item \emph{Model~2 (exact full-LL pure-magnetic cooling envelope).} Let $(\xvec(t),\pvec(t))$ solve Model~2~\eqref{eq:model2_cov} on $[0,T]$ in any $C^1$ static 3D magnetic field $\Bvec(\xvec)$ with $\Evec\equiv\mathbf{0}$. If $\gamma_0 = 1$, then $\gamma(t)\equiv 1$. If $\gamma_0 > 1$, then $\gamma(t) > 1$ for all $t\in[0,T]$; setting $B_\perp(t) \equiv |\betavec(t)\times\Bvec(\xvec(t))|/\beta(t)$ and the integrated field action $\calI_B(t) \equiv \tau_0(q/m)^2\!\int_0^t B_\perp(s)^2\dd s$,
+\begin{equation}
+\label{eq:thm3a}
+\gamma(t) \;=\; \coth\!\bigl(\arccoth(\gamma_0) + \calI_B(t)\bigr),
+\end{equation}
+yielding the upper envelope $\gamma(t) \le \coth(\calI_B(t)) \le 1 + \calI_B(t)^{-1}$ whenever $\calI_B(t) > 0$, eliminating explicit dependence on $\gamma_0$ while retaining implicit trajectory dependence through $\calI_B(t)$ (in a uniform transverse field $\calI_B(t)$ is independent of $\gamma_0$, so $\partial\gamma(t)/\partial\gamma_0 = (\gamma(t)^2-1)/(\gamma_0^2-1) > 0$ preserves injection ordering at finite action; in inhomogeneous fields $\calI_B(t)$ depends on the trajectory, and $\gamma(t)$ can reverse initial ordering, as proved by an explicit smooth barrier construction in Proof Step~1).
+
+\item \emph{Model~1 (exact closed-form $\Bvec$-independent geometric cooling in $\overline{B_R}$).} Let $(\xvec(t),\pvec(t))$ solve Model~1~\eqref{eq:model1} on $[0,T]$ inside $\overline{B_R}$ with $\Evec\equiv\mathbf{0}$ and no a priori bound on $\Bvec(\xvec)$. If $\gamma_0 = 1$, then $\gamma(t)\equiv 1$ and $L=0$. If $\gamma_0 > 1$, then $\gamma(t)>1$ on $[0,T]$ (so the arc-length-parameterized Lorentz factor $\gamma(s)$ is well-defined on $[0,L]$), and for every traversed arc length $L = \int_0^T v(t)\dd t > 2R$,
+\begin{equation}
+\label{eq:thm3b}
+\begin{aligned}
+\gamma(L) &\;\le\; \sqrt{1 + \left[(\gamma_0^2 - 1)^{-3/2} + 2 r_q\frac{(L-2R)^2}{L R^2}\right]^{-2/3}} \\
+&\;\le\; \sqrt{1 + \left(\frac{L R^2}{2 r_q(L-2R)^2}\right)^{2/3}} \qquad (\forall\,\gamma_0 > 1).
+\end{aligned}
+\end{equation}
+
+\item \emph{Model~1 (exact driven cooling dwell-length ceiling).} Under Model~1 in $\overline{B_R}$ with $|\Evec|\le E_0 > 0$, suppose a trajectory starts an arc of length $L\ge 0$ at $\gamma_{\mathrm{in}} \ge \gamma_* > \Phihat^{-1}(\gcurv^4)$ (so $\Lambda \equiv \Phihat(\gamma_*)/\gcurv^4 > 1$) and satisfies $\gamma(s)\ge\gamma_*$ throughout $[0,L]$. Setting $\calE = |q|E_0/(mc^2)$ and $d \equiv (\gamma_{\mathrm{in}}-\gamma_*)/\calE \ge 0$,
+\begin{equation}
+\label{eq:thm3c}
+L \;\le\; L_{\mathrm{dwell}} \;\equiv\; \frac{d + 4\Lambda R + \sqrt{(d + 4\Lambda R)^2 - 16\Lambda(\Lambda - 1)R^2}}{2(\Lambda - 1)}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact 6D Full-LL Maxwell Phase-Space Contraction and 3D Light-Cone Law]
+\label{thm:phase_lc}\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item \emph{Model~2 (exact Maxwell cancellation and strict 6D phase-space contraction).} On an open domain $\Omega\subset\R^3$, let $(\Evec,\Bvec)\in C^1(\Omega\times[t_0,t_1];\R^6)$ satisfy Maxwell's equations $\nabla\cdot\Evec = \rho_{\mathrm{ext}}/\varepsilon_0$, $\nabla\cdot\Bvec = 0$, $\partial_t\Bvec = -\nabla\times\Evec$, and $\partial_t\Evec = c^2\nabla\times\Bvec - \Jvec_{\mathrm{ext}}/\varepsilon_0$, and let $\Vvec_{\mathrm{LL}}(\xvec,\pvec,t) = (\pvec/(\gamma m),\; q\Fvec_L + \Fvec_{\mathrm{LL,deriv}} + \Fvec_{\mathrm{LL,quad}})$ denote the 6D phase-space vector field of Model~2~\eqref{eq:model2_cov}. Then at every $(\xvec,\pvec,t)\in\Omega\times\R^3\times[t_0,t_1]$,
+\begin{equation}
+\label{eq:div6d}
+\divsix\Vvec_{\mathrm{LL}} \;=\; \frac{\tau_0 q}{\varepsilon_0 m}\left(\rho_{\mathrm{ext}} - \frac{\vvec\cdot\Jvec_{\mathrm{ext}}}{c^2}\right) - \frac{4\Prad}{\gamma mc^2} - \frac{2\tau_0 q^2}{m^2 c^2}\frac{c^2|\Bvec|^2 - |\Evec|^2}{\gamma}.
+\end{equation}
+For $\pvec\neq\mathbf{0}$ (and with any unit vector $\bhat$ at $\pvec=\mathbf{0}$, where $\gamma=1$), the field terms equal $-\frac{2\tau_0 q^2}{m^2 c^2\gamma}[E_\parallel^2 + c^2 B_\parallel^2 + (2\gamma^2-1)(E_\perp^2 + c^2 B_\perp^2) - 4\gamma\sqrt{\gamma^2-1}\,(\Evec\times c\Bvec)\cdot\bhat]$. Consequently:
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item \emph{Vacuum strict contraction (even when $|\Evec| > c|\Bvec|$):} In vacuum ($\rho_{\mathrm{ext}}=0$, $\Jvec_{\mathrm{ext}}=\mathbf{0}$), all field-gradient derivatives cancel identically and
+\begin{equation}
+\label{eq:div6d_vac}
+\divsix\Vvec_{\mathrm{LL}} \;\le\; -\frac{2\tau_0 q^2}{m^2 c^2\gamma}\left(E_\parallel^2 + c^2 B_\parallel^2 + \frac{E_\perp^2 + c^2 B_\perp^2}{2\gamma^2 - 1 + 2\gamma\sqrt{\gamma^2 - 1}}\right) \;\le\; 0,
+\end{equation}
+strictly negative whenever $(\Evec,\Bvec)\neq(\mathbf{0},\mathbf{0})$.
+\item \emph{Exact 6D phase-volume compression in vacuum magnetic fields:} If $(\Evec,\Bvec)\in C^2(\Omega;\R^6)$ with $\Evec\equiv\mathbf{0}$ and $\nabla\times\Bvec=\mathbf{0}$ on a neighborhood of a trajectory (ensuring a $C^1$ 6D flow map; indeed $\Bvec\in C^\infty$ by Weyl's lemma~\cite{Evans2010}), then the 6D Jacobian $J_{6\mathrm{D}}(t) = \det\frac{\partial(\xvec(t),\pvec(t))}{\partial(\xvec(0),\pvec(0))}$ satisfies at all finite $\gamma\ge 1$ and all $t\in[0,T]$ in the trajectory's interval of existence within that vacuum neighborhood,
+\begin{equation}
+\label{eq:J6d}
+J_{6\mathrm{D}}(t) \;=\; \left(\frac{\gamma(t)}{\gamma(0)}\right)^4 \exp\!\left(-\frac{2\tau_0 q^2}{m^2}\int_0^t \frac{|\Bvec(\xvec(s))|^2}{\gamma(s)}\dd s\right) \;\le\; \left(\frac{\gamma(t)}{\gamma(0)}\right)^4 \qquad (\forall\, t\in[0,T]).
+\end{equation}
+\item \emph{Source-sign criterion:} Within prescribed-field Model~2 in $(\xvec,\pvec)$ coordinates, $\divsix\Vvec_{\mathrm{LL}} > 0$ requires $q(\rho_{\mathrm{ext}} - \vvec\cdot\Jvec_{\mathrm{ext}}/c^2) > 0$. For any single-sign causal external source ($\Jvec_{\mathrm{ext}} = \rho_{\mathrm{ext}}\vvec_s$, $|\vvec_s|\le c$), opposite-sign channels ($q\rho_{\mathrm{ext}} < 0$) strictly reinforce phase-space contraction.
+\end{enumerate}
+
+\item \emph{Model~2 (exact full-LL 3D forward-wave along-trajectory light-cone identity).} Along any $C^1$ 3D field $(\Evec,\Bvec)$ under Model~2, decompose transverse fields along $\zhat$ (throughout Part~(b) and Remark~\ref{rem:holo_maxwell}, the subscript $\perp$ denotes projection onto $\zhat^\perp$) as $\Avec_\pm \equiv \frac{1}{2}(\Evec_\perp \mp \zhat\times c\Bvec_\perp)$, so $\Evec_\perp = \Avec_+ + \Avec_-$ and $c\Bvec_\perp = \zhat\times(\Avec_+ - \Avec_-)$. Let $p_- \equiv \gamma - u_z > 0$ and $\xi(t) \equiv ct - z(t)$ ($\dd\xi/\dd t = c p_-/\gamma > 0$). Then:
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item The derivative contribution to $\dot{p}_-$ cancels $\frac{\dd\Avec_+}{\dd t}$ and $\frac{\dd B_z}{\dd t}$ identically: $(\dot{p}_-)_{\mathrm{deriv}} = \tau_0\frac{q}{mc}(-p_-\frac{\dd E_z}{\dd t} + 2\uvec_\perp\cdot\frac{\dd\Avec_-}{\dd t})$.
+\item For any forward-wave field ($\Avec_-\equiv\mathbf{0}$ along the trajectory, with arbitrary 3D $\Avec_+, E_z, B_z$), setting $\tilde p_-(t) \equiv e^{\tau_0\frac{q}{mc}E_z(\xvec(t),t)}p_-(t) > 0$ yields the exact along-trajectory full-LL identity
+\begin{equation}
+\label{eq:lc_fwd}
+\frac{\dd\tilde p_-}{\dd\xi} \;=\; -e^{\tau_0\frac{q}{mc}E_z}\left[\frac{q}{mc^2}E_z + \frac{2 r_q}{3}\frac{q^2}{m^2 c^4}\left|p_-\Avec_+ + E_z\uvec_\perp + c B_z(\uvec_\perp\times\zhat)\right|^2\right].
+\end{equation}
+\item When additionally $E_z \equiv 0$ (arbitrary 3D $\Avec_+(\xvec,t)$ and $B_z(\xvec,t)$, evaluated along the trajectory), for all $\xi_1 \ge \xi_0$,
+\begin{equation}
+\label{eq:lc_dipiazza}
+\frac{1}{p_-(\xi_1)} - \frac{1}{p_-(\xi_0)} \;=\; \frac{2 r_q}{3}\frac{q^2}{m^2 c^4}\int_{\xi_0}^{\xi_1}\left|\Avec_+ + \frac{c B_z(\uvec_\perp\times\zhat)}{p_-}\right|^2\dd\xi \;\ge\; 0,
+\end{equation}
+which reduces to Di~Piazza's closed-form 1D plane-wave quadrature~\cite{DiPiazza2008} upon restricting to $B_z \equiv 0$ and $\Avec_+ = \Avec_+(\xi)$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Exact non-planar 3D vacuum Maxwell realizations of $\Avec_- \equiv \mathbf{0}$]
+\label{rem:holo_maxwell}
+Beyond 1D plane waves and paraxial beams, exact non-planar 3D vacuum Maxwell fields also satisfy $\Avec_- \equiv \mathbf{0}$: globally via holomorphic transverse multipole waves $A_{+x} - i A_{+y} = f(x+iy)\,h(ct-z)$, where $f$ is holomorphic and $h$ is real-valued and $C^1$, with $E_z = B_z = 0$ (whose Cauchy--Riemann relations enforce $\nabla\cdot\Evec = \nabla\cdot\Bvec = 0$ and Faraday/Amp\`ere--Maxwell identically), and along symmetry trajectories of superposed 3D modes such as the axis of axisymmetric $\mathrm{TM}_{01}/\mathrm{TE}_{01}$ beams where $\Evec_\perp = \Bvec_\perp = \mathbf{0}$ while $E_z \neq 0$ or $B_z \neq 0$.
+\end{remark}
+
+\begin{theorem}[Strong-Field QED Gaunt Monotonicity, Curvature Scaling, Sharp-Corner Suppression, and 3D QED Ceilings]
+\label{thm:qed}
+Let $g(\chi)$ be the exact Ritus--Erber quantum synchrotron Gaunt factor~\cite{Erber1966,Ritus1985,Berestetskii1982,Blackburn2020} for $\chi \ge 0$:
+\begin{equation}
+\label{eq:gaunt}
+\begin{aligned}
+g(\chi) &= \frac{9\sqrt{3}}{8\pi}\int_0^\infty\!\left[\frac{2 y^2 K_{5/3}(y)}{(2+3\chi y)^2} + \frac{4 y(3\chi y)^2 K_{2/3}(y)}{(2+3\chi y)^4}\right]\dd y \\
+&= \frac{9\sqrt{3}}{8\pi}\int_0^\infty y\!\left[\frac{\int_y^\infty K_{5/3}(x)\dd x}{(1+\frac{3}{2}\chi y)^3} + \frac{(\frac{3}{2}\chi y)^2 K_{2/3}(y)}{(1+\frac{3}{2}\chi y)^4}\right]\dd y.
+\end{aligned}
+\end{equation}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item \emph{Exact analytic monotonicity and sharp asymptote.} $g(0)=1$ and $g'(\chi) < 0$ for all $\chi > 0$. Moreover, $\psi(\chi) \equiv \chi^{4/3} g(\chi)$ is strictly increasing on $(0,\infty)$ with exact supremum
+\begin{equation}
+\label{eq:cQ}
+\begin{aligned}
+c_Q &\;\equiv\; \lim_{\chi\to\infty}\chi^{4/3}g(\chi) \;=\; \frac{16\,\Gamma(2/3)}{27\cdot 3^{1/3}} \;\approx\; 0.5563810015\dots
+\end{aligned}
+\end{equation}
+\item \emph{Four exact strong-field QED consequences under Model~3~\eqref{eq:model3}.}
+\begin{enumerate}[label=(\roman*),itemsep=2pt]
+\item \emph{Circular-orbit scaling shift ($1/4 \to 3/4$):} On a circular orbit of radius $R$ ($\kappa = 1/R$) with tangential drive $E_0 > 0$, $\chi_{\mathrm{curv}} = \lambda_C\gamma^2\beta^2/R$ and the transverse QED loss per arc length $\frac{2}{3}\alpha_q mc^2 \lambda_C^{-1/3}\gamma^{4/3}\beta^{7/3} R^{-2/3}\psi(\chi_{\mathrm{curv}})\frac{g(\chi)}{g(\chi_{\mathrm{curv}})}$ diverges as $\gamma^{4/3}\to\infty$, preserving a unique finite equilibrium $\gamma_{\mathrm{eq}} \in (1,\infty)$ for every $E_0>0$. Setting $\gamma_{\mathrm{curv,QED}}^{\mathrm{circ}} \equiv \bigl(\frac{3|q|E_0\lambda_C^{1/3}R^{2/3}}{2 c_Q\alpha_q mc^2}\bigr)^{3/4}$, the equilibrium obeys $\gamma_{\mathrm{eq}} \sim \gcurv \propto E_0^{1/4}R^{1/2}$ in the relativistic classical regime $\gcurv \gg 1$ and $\max(1,\frac{2\alpha_q}{3})\frac{\lambda_C}{R}\gcurv^2 \ll 1$ (which at fixed coupling $\alpha_q$ reduces to $\gcurv \gg 1$ and $\frac{\lambda_C}{R}\gcurv^2 \ll 1$; by contrast, at fixed $R$ and $\alpha_q$ the non-relativistic limit $E_0 \to 0^+$ yields $\gamma_{\mathrm{eq}} - 1 \sim \frac{1}{2}\gcurv^{8/5} \propto E_0^{2/5}$), and transitions to $\gamma_{\mathrm{eq}} \sim \gamma_{\mathrm{curv,QED}}^{\mathrm{circ}} \propto E_0^{3/4}R^{1/2}$ in the relativistic strong-field QED regime $\gamma_{\mathrm{curv,QED}}^{\mathrm{circ}} \gg 1$ (i.e., $E_0/(\alpha_q\ES) \gg (\lambda_C/R)^{2/3}$, ensuring $\gamma\gg 1$) and $\frac{\lambda_C}{R}(\gamma_{\mathrm{curv,QED}}^{\mathrm{circ}})^2 \gg \max(1,\, E_0/\ES)$.
+\item \emph{Fixed-energy sharp-corner quantum suppression:} Along any pure-magnetic ($\Evec\equiv\mathbf{0}$) circular corner of radius $\delta>0$ and turning angle $\theta>0$ entered at fixed Lorentz factor $\Gamma>1$,
+\begin{equation}
+\label{eq:corner_qed}
+\Delta\gamma_{\mathrm{corner}} \;\le\; \frac{2 c_Q}{3}\alpha_q \lambda_C^{-1/3}\,\theta\,\Gamma^{4/3}\,\delta^{1/3} \;\longrightarrow\; 0 \qquad (\delta \to 0^+),
+\end{equation}
+inverting the classical small-loss scaling $\propto \delta^{-1}$ (which saturates at full exhaustion $\Delta\gamma \to \Gamma - 1$) at fixed entry energy $\Gamma$ and breaking classical convexity in $\kappa$.
+\item \emph{Non-perturbative 3D QED ceiling under bounded $|\Bvec|\le B_0$:} Inside $\overline{B_R}$ with $|\Evec|\le E_0 > 0$ and $|\Bvec|\le B_0$, set $a_B \equiv (E_0 + cB_0)/\ES > 0$ and $\Phihat_{\mathrm{QED}}(\gamma) \equiv \Phihat(\gamma)g(a_B\gamma)$. Then $\Phihat_{\mathrm{QED}}:[1,\infty)\to[0,\infty)$ is a strictly increasing bijection (scaling as $\gamma^{8/3}$), and every Model~3 trajectory obeys~\eqref{eq:thm1a} with $\Phihat$ replaced by $\Phihat_{\mathrm{QED}}$. Writing $\gamma_B^* \equiv (\gcurv^4 a_B^{4/3}/c_Q)^{3/8} \propto E_0^{3/8}(E_0+cB_0)^{1/2}R^{3/4}$, the curvature threshold obeys $\Phihat_{\mathrm{QED}}^{-1}(\gcurv^4) \sim \gamma_B^*$ whenever $\gamma_B^* \gg 1$ and $a_B\gamma_B^* \gg 1$ (scaling as $E_0^{3/8}$ for $E_0 \ll cB_0$), while reducing identically to Theorem~\ref{thm:hillas}(a) as $\hbar\to 0$.
+\item \emph{Non-perturbative 3D QED ceiling under bounded curvature ($\kappa(s)\le\kappa_{\max}$, no bound on $\Bvec$):} Let $(\xvec(t),\pvec(t))$ solve Model~3~\eqref{eq:model3} inside $\overline{B_R}$ on $[t_0,t_1]$ with $|\Evec|\le E_0 > 0$, and suppose $\kappa(s)\le\kappa_{\max}$ holds for a constant $\kappa_{\max} > 0$ wherever $v(t) > 0$. Define $\Phihat_\kappa(\gamma) \equiv \Phihat(\gamma)g(\lambda_C\gamma^2\beta^2\kappa_{\max}) = (\lambda_C\kappa_{\max})^{-4/3}\gamma^{4/3}\beta^{7/3}\psi(\lambda_C\gamma^2\beta^2\kappa_{\max})$. Then $\Phihat_\kappa:[1,\infty)\to[0,\infty)$ is a strictly increasing bijection (scaling as $\gamma^{4/3}$), and every such Model~3 trajectory obeys~\eqref{eq:thm1a} with $\Phihat$ replaced by $\Phihat_\kappa$ (at the straight-trajectory endpoint $\kappa_{\max} = 0$, $\Phihat_\kappa(\gamma) = \Phihat(\gamma)g(0) = \Phihat(\gamma)$ reduces directly to Theorem~\ref{thm:hillas}(a)).
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\section{A lemma on the curvature of orbits in a ball}
+\label{sec:lemma0}
+
+The geometric backbone of Theorems~\ref{thm:hillas}, \ref{thm:cooling}(b)--(c), and \ref{thm:qed}(b)(iii)--(iv) is a lower bound on the total and squared curvature of any curve confined to a 3D ball $\overline{B_R}$. The first inequality in~\eqref{eq:lem0_base} is a classical packing inequality of Chakerian~\cite{Chakerian1962,Chakerian1964} (proved for closed curves in~\cite{Chakerian1962} and open curves in~\cite{Chakerian1964}; see also Buck and Simon~\cite[Lemma~1.1]{BuckSimon2007} and Sullivan~\cite[Proposition~6.1]{Sullivan2008}); we give a four-line self-contained proof and extend it to the shifted $L^2$ form~\eqref{eq:lem0_shift} required by full covariant LL dynamics.
+
+\begin{lemma}[Ball Total-Curvature Inequalities]
+\label{lem:ball_curv}
+Let $R > 0$. If $L = 0$, the inequalities below hold trivially as $0 \ge 0$ (taking the $L \to 0^+$ limit $0$ on the right-hand sides). For $L > 0$, let $\xvec \in C^2([0,L];\overline{B_R})$ be a unit-speed curve ($|\xvec'(s)| = 1$ on $[0,L]$) with curvature $\kappa(s) \equiv |\xvec''(s)|$. Then
+\begin{equation}
+\label{eq:lem0_base}
+\int_0^L \kappa(s)\dd s \;\ge\; \frac{(L - 2R)_+}{R}, \qquad
+\int_0^L \kappa(s)^2\dd s \;\ge\; \frac{(L - 2R)_+^2}{L R^2}.
+\end{equation}
+Moreover, for any constant $\kappa_D \ge 0$ with $\eta \equiv 1 - \kappa_D R \in (0, 1]$,
+\begin{equation}
+\label{eq:lem0_shift}
+\int_0^L (\kappa(s) - \kappa_D)_+\dd s \;\ge\; \frac{(\eta L - 2R)_+}{R}, \qquad
+\int_0^L (\kappa(s) - \kappa_D)_+^2\dd s \;\ge\; \frac{(\eta L - 2R)_+^2}{L R^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\textbf{Step 1.} Set $\that(s) = \xvec'(s)$ ($|\that|=1$, $|\that'|=\kappa$) and $\phi(s) = \xvec(s)\cdot\that(s) \in [-R, R]$.
+
+\smallskip\noindent\textbf{Step 2.} Differentiating yields $\phi'(s) = 1 + \xvec(s)\cdot\that'(s) \ge 1 - R\kappa(s)$. Integrating over $[0,L]$ gives $L - R\int_0^L \kappa(s)\dd s \le \phi(L) - \phi(0) \le 2R$, hence $\int_0^L \kappa(s)\dd s \ge (L - 2R)/R$.
+
+\smallskip\noindent\textbf{Step 3.} Subtracting $\kappa_D L$ and using $(\kappa - \kappa_D)_+ \ge \kappa - \kappa_D$ and $(\kappa - \kappa_D)_+ \ge 0$ gives $\int_0^L (\kappa - \kappa_D)_+\dd s \ge \max(0, (1-\kappa_D R)L/R - 2) = (\eta L - 2R)_+/R$.
+
+\smallskip\noindent\textbf{Step 4.} For $L > 0$, Cauchy--Schwarz~\cite{Rudin1976} applied to $f = (\kappa - \kappa_D)_+$ yields $(\int_0^L f\dd s)^2 \le L\int_0^L f^2\dd s$, proving~\eqref{eq:lem0_shift}; setting $\kappa_D = 0$ ($\eta = 1$) gives~\eqref{eq:lem0_base}. Equality holds on a straight diameter ($L=2R$, $\kappa\equiv 0$), and the leading constants are asymptotically sharp in relative error as $L/R \to \infty$ on a boundary great circle of radius $R$ ($\int_0^L\kappa\dd s = L/R$ vs.\ $L/R - 2$).
+\end{proof}
+
+\section{Comparison with simulated orbits and with published data}
+\label{sec:numerics}
+
+This section sets the laws beside simulated orbits and beside four sets of published data: circular $e^\pm$ colliders and storage rings, gamma-ray flares of the Crab Nebula, collisions of electrons with laser pulses, and astrophysical accelerators. The data show the physical scales. They do not test the theorems, because the measurements do not establish the hypotheses for a single particle.
+
+\subsection{Numerical integration of three-dimensional orbits}
+\label{sec:gpu_suite}
+
+The proofs of the five theorems are analytic, and no step of them rests on a computation. The main algebraic identities in them were also checked with a computer algebra system, with all physical constants kept. As an independent check of the laws we integrated $57{,}808$ three-dimensional orbits in double precision, and in addition $27$ corner problems with the exact Bessel form of $g(\chi)$. Of the orbits, $51{,}200$ fall under an inequality of one of the theorems, $108$ test the identities of Theorem~\ref{thm:phase_lc}, and $6{,}500$ are controls for which no theorem makes a statement. No orbit violates an inequality that applies to it, within the numerical tolerances of Table~\ref{tab:gpu_summary}. Appendix~\ref{app:numerics} describes all experiments, their step sizes, and their tolerances. The main results are these.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+\item \emph{Law 1 (Figure~\ref{fig:hillas}(a)).} The $22{,}500$ orbits of Model~1 stay below the ceiling~\eqref{eq:thm1a} and reach at most $0.907$ of it. In separate calculations the boundary circle reaches $0.981$ at $\Dlin/\gcurv=10^{-2}$, and the straight diameter $0.960$ at $\Dlin/\gcurv=10^{2}$.
+\item \emph{Law 2 (Figure~\ref{fig:burnoff}(a)).} In $10{,}000$ orbits in ideal-MHD fields, in ten groups with different flow speeds, the largest photon energies at moments without energy loss come to $97.7\%$--$99.6\%$ of the ceiling. In $2{,}000$ orbits in nonideal reconnection layers, some particles pass $\Eburn$ and reach $5.51\,\Eburn$ while they are not losing energy.
+\item \emph{Law 3 (Figure~\ref{fig:cooling_lc}(a)).} In $3{,}600$ orbits of the full LL equation in dipole, mirror, and multipole fields, the $\coth$ law~\eqref{eq:thm3a} holds to a relative error of $2.87\times10^{-8}$.
+\item \emph{Law 4 (Figure~\ref{fig:cooling_lc}(b)).} The divergence~\eqref{eq:div6d}, the volume law~\eqref{eq:J6d}, and the identity~\eqref{eq:lc_fwd} in focused laser pulses hold to $1.31\times10^{-15}$ (absolute), $2.06\times10^{-8}$, and $4.45\times10^{-10}$.
+\item \emph{Law 5 (Figure~\ref{fig:qed}).} The equilibrium energy on circles passes from the power $1/4$ to the power $3/4$ of the drive, and the losses in sharp corners vanish as $\delta^{1/3}$ below the bound~\eqref{eq:corner_qed}.
+\end{enumerate}
+One limitation concerns the strongest magnetic fields. There the time steps do not resolve the fastest gyration, so that these runs show only that the computed orbits respect the ceilings, and they do not give converged orbits (Appendix~\ref{app:numerics}, item~5).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_burnoff_crab_flares.pdf}
+\caption{(a)~Theorem~\ref{thm:burnoff} exact ideal-MHD synchrotron burnoff ceiling $\Eburn\Gamma_{\mathrm{fl}}\beta_{\mathrm{fl}}$ verified against $10{,}000$ 3D ideal-MHD trajectories ($0$ violations): filled blue circles show instantaneous ($\dot\gamma\ge 0$) group maxima ($97.7\%$--$99.6\%$ saturation), open green triangles show the $2{,}113$ qualifying net-gaining interval ($\gamma(T)\ge\gamma(0)$) $\weff$-weighted averages ($0$ violations), and filled red diamonds show $2{,}000$ non-ideal 3D Harris reconnection trajectories reaching $5.51\,\Eburn$ under the matched $\dot\gamma\ge 0$ criterion ($8.09\,\Eburn$ unrestricted). (b)~Measured Fermi-LAT Crab Nebula super-burnoff flare peaks and cutoffs~\cite{Buehler2012,Mayer2013} reaching $1.85$--$3.07$ times $\Eburn = 157.56\text{ MeV}$.}
+\label{fig:burnoff}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_cooling_and_lightcone.pdf}
+\caption{(a)~Theorem~\ref{thm:cooling}(a) exact full-LL pure-magnetic cooling identity verified to relative error $\le 2.87\times 10^{-8}$ across $3{,}600$ 3D full-LL trajectories in magnetic dipole, mirror, and random multipole traps spanning $\gamma_0\in[10,10^6]$ (part of the $4{,}800$-trajectory Exp~3 cooling suite alongside $1{,}200$ Model~1 ball-boundary trajectories). (b)~Theorem~\ref{thm:phase_lc}(b) full-LL 3D paraxial Gaussian focused-pulse light-cone inverse-$p_-$ loss ratio $\Delta(1/p_-)/\Delta(1/p_-)_{1\mathrm{D}}$ ($24$ of $48$ runs plotted: on-axis $b=0$ and $a_0=50$ genuinely 3D $45^\circ$ off-axis $r_0=0.5w_0$, $u_{y0}=2$, $B_z\neq 0$), converging on-axis to $0.9999990$--$0.9999991$ of Di~Piazza's 1D plane-wave integral~\cite{DiPiazza2008} as $w_0/\lambda_0 \to 20$, while off-axis 3D trajectories ($r_0=0.5w_0$) reflect lower local intensity approaching $e^{-1/2}\approx 0.607$.}
+\label{fig:cooling_lc}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_qed_gaunt_scaling.pdf}
+\caption{(a)~Theorem~\ref{thm:qed}(b)(i) circular-orbit classical-to-QED scaling transition across ten decades of dimensionless drive $\hat E_0 = |q|E_0 R/(mc^2)$: Model~3 equilibrium Lorentz factors cross smoothly from classical $E_0^{1/4}$ to strong-field QED $E_0^{3/4}$ (ratio $1.000365$ at $\chi=2.25\times 10^5$). (b)~Theorem~\ref{thm:qed}(b)(ii) fixed-energy sharp-corner inversion ($\Gamma=10^4$, $\theta=\pi/3$), evaluated with exact Bessel quadrature for $g(\chi)$ throughout (no high-$\chi$ asymptotic cutoff): whereas classical Model~1 exhausts the particle ($\Delta\gamma_{\mathrm{cl}}\approx\Gamma-1$), QED Gaunt suppression drives corner losses to zero as $\delta^{1/3}$ strictly beneath~\eqref{eq:corner_qed} (zero violations).}
+\label{fig:qed}
+\end{figure}
+
+\subsection{Circular lepton colliders and storage rings (Theorem~\ref{thm:hillas})}
+\label{sec:rings}
+
+Table~\ref{tab:rings} evaluates ten peer-reviewed operating or design modes of circular $e^\pm$ colliders and storage rings spanning $4\text{ GeV}$ to $182.5\text{ GeV}$: LEP2~\cite{Assmann2005}, the four FCC-ee design modes~\cite{Abada2019}, CESR~\cite{Billing2015}, SuperKEKB HER/LER~\cite{Akai2018}, ESRF-EBS~\cite{Raimondi2023}, and the PETRA~III design specification~\cite{Balewski2004}. Because RF acceleration is localized in discrete cavities rather than uniform around the ring, we define the turn-averaged equivalent tangential field $E_{\mathrm{avg}} \equiv U_0/(|q|C)$ at the global ring radius $R_{\mathrm{ring}} = C/(2\pi)$ (and the arc-averaged field $E_{\mathrm{arc}} \equiv U_0/(2\pi\rho|q|)$ at the isomagnetic dipole bend radius $\rho$) as idealized uniform-drive benchmark curvature scales (note that the full Theorem~\ref{thm:hillas}(a) ceiling~\eqref{eq:thm1a} lies slightly above $\gcurv$ by the linear term, e.g., $1.019\,\gcurv$ for LEP2). Under $E_0 = E_{\mathrm{avg}}$, every one of the ten entries strictly satisfies $\gamma_{\mathrm{beam}} / \gcurv(R_{\mathrm{ring}}) < 1$ (Figure~\ref{fig:hillas}(b)), with LEP2 and the four FCC-ee modes approaching the curvature scale tightly ($0.924$ for LEP2, $0.909$--$0.910$ across all four FCC-ee modes, and $0.997$--$1.000$ at the arc-dipole scale $\rho$). In wiggler-dominated rings (SuperKEKB LER, PETRA~III), enhanced local curvature lowers $\gamma_{\mathrm{beam}}/\gcurv(R_{\mathrm{ring}})$ to $0.405$--$0.498$, while in non-isomagnetic lattices lacking a single constant dipole bend radius---CESR (five distinct dipole bend radii, $0.836 < 1$), the hybrid multi-bend achromat ESRF-EBS (longitudinal-gradient dipoles $B = 0.17$--$0.67\text{ T}$, $0.763 < 1$), and PETRA~III (hybrid lattice combining seven FODO octants of $\rho = 191.73\text{ m}$ with one DBA octant of $\rho = 22.92\text{ m}$ plus damping wigglers, $0.498 < 1$)---the global ring curvature scale still holds cleanly.
+
+\begin{table}[htbp]
+\centering
+\caption{Ten operating or design modes of circular $e^\pm$ colliders and storage rings compared against the Theorem~\ref{thm:hillas}(a) curvature scale $\gcurv = (6\pi\varepsilon_0 E_0 R^2/|q|)^{1/4}$: the \emph{ring scale} column uses the turn-averaged equivalent field $E_{\mathrm{avg}} = U_0/(|q|C)$ at $R_{\mathrm{ring}} = C/(2\pi)$ (all $10/10$ entries strictly satisfy $\gamma_{\mathrm{beam}}/\gcurv(R_{\mathrm{ring}}) < 1$; the full ceiling~\eqref{eq:thm1a} is slightly higher, e.g., $1.019\,\gcurv$ for LEP2), while the \emph{dipole scale} column uses the arc-averaged field $E_{\mathrm{arc}} = U_0/(2\pi\rho|q|)$ at the isomagnetic dipole radius $\rho$ (dashes for CESR, ESRF-EBS, and PETRA~III denote non-isomagnetic lattices without a single constant dipole bend radius---for PETRA~III, seven FODO octants have $\rho=191.73\text{ m}$ while the DBA octant has $\rho=22.92\text{ m}$; SuperKEKB HER uses its $7.007\text{ GeV}$ design radius $\rho = 105.98\text{ m}$; for LEP2, $C=26658.9\text{ m}$ and the design dipole radius $\rho=3096.2\text{ m}$ come from the LEP lattice design---distinct from the effective wiggler/corrector bending radius $\rho_{\mathrm{eff}}\approx 3026\text{ m}$ in~\cite[\S2.1]{Assmann2005}---and $U_0 = 3.407\text{ GeV}$ is the corresponding isomagnetic dipole loss $C_\gamma E^4/\rho = 3.4072\text{ GeV}$ rounded to four digits, so the $1.000$ entry is an algebraic consistency check rather than an independent measurement; $^\star$ denotes published design specifications).}
+\label{tab:rings}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Machine / Mode & Category & $E_{\mathrm{beam}}$ & $C$ & $\rho$ & $U_0$ & $\gamma_{\mathrm{beam}}/\gcurv(R_{\mathrm{ring}})$ & $\gamma_{\mathrm{beam}}/\gcurv(\rho)$ \\
+ & & (GeV) & (m) & (m) & (GeV) & (ring scale) & (dipole scale) \\
+\midrule
+LEP2~\cite{Assmann2005} & Dipole collider & $104.5$ & $26658.9$ & $3096.2$ & $3.407$ & $0.924$ & $1.000$ \\
+FCC-ee $Z^\star$~\cite{Abada2019} & Dipole collider (design) & $45.6$ & $97756.0$ & $10760.0$ & $0.036$ & $0.909$ & $0.997$ \\
+FCC-ee $W^\star$~\cite{Abada2019} & Dipole collider (design) & $80.0$ & $97756.0$ & $10760.0$ & $0.340$ & $0.910$ & $0.998$ \\
+FCC-ee $ZH^\star$~\cite{Abada2019} & Dipole collider (design) & $120.0$ & $97756.0$ & $10760.0$ & $1.720$ & $0.910$ & $0.998$ \\
+FCC-ee $t\bar{t}^\star$~\cite{Abada2019} & Dipole collider (design) & $182.5$ & $97756.0$ & $10760.0$ & $9.210$ & $0.910$ & $0.998$ \\
+CESR~\cite{Billing2015} & Non-isomagnetic collider & $5.289$ & $768.4$ & --- & $0.00116$ & $0.836$ & --- \\
+SuperKEKB HER~\cite{Akai2018} & Wiggler-assisted & $7.007$ & $3016.3$ & $105.98$ & $0.00243$ & $0.654$ & $0.954$ \\
+SuperKEKB LER~\cite{Akai2018} & Wiggler-dominated & $4.0$ & $3016.3$ & $74.68$ & $0.00176$ & $0.405$ & $0.644$ \\
+ESRF-EBS~\cite{Raimondi2023} & Non-isomagnetic HMBA & $6.0$ & $844.0$ & --- & $0.00252$ & $0.763$ & --- \\
+PETRA~III$^\star$~\cite{Balewski2004} & Non-isomagnetic wiggler & $6.0$ & $2304.0$ & --- & $0.00510$ & $0.498$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Gamma-ray flares of the Crab Nebula (Theorem~\ref{thm:burnoff})}
+\label{sec:crab}
+
+Across $18$ published flare and Bayesian-block records from AGILE and Fermi-LAT~\cite{Tavani2011,Abdo2011,Buehler2012,Mayer2013}, $7$ are retained in Table~\ref{tab:crab}: $4$ landmark 2007--2010 power-law flare detections retained for multi-instrument $E_{\max}$ context, plus $3$ flares with significant fitted synchrotron spectral peaks or exponential cutoffs ($11$ remaining Bayesian blocks from~\cite{Mayer2013} are excluded: Block~1 lies below the $70\text{ MeV}$ analysis threshold and $10$ blocks yield $\Delta\mathrm{TS}\le 9$ with no significant exponential cutoff). Because Theorem~\ref{thm:burnoff} bounds an individual particle's $\beta^2\hbar\omega_c$ in Model~1 (conditional on $\dot\gamma\ge 0$ or the $\weff$-weighted net-gain average~\eqref{eq:burnoff_avg}) whereas Fermi-LAT measures the time-integrated $\nu F_\nu$ peak or exponential cutoff of an ultrarelativistic ($\beta\to 1$) electron population---and observed spectra do not independently establish $\dot\gamma\ge 0$ or the exact weighting in~\eqref{eq:burnoff_avg}---Table~\ref{tab:crab} presents conditional benchmark scale estimates under $E_{\mathrm{peak/cut}} \approx \hbar\omega_c$ with $\Eburn = \frac{9}{4}m_e c^2/\alpha = 157.56\text{ MeV}$ (noting that a monoenergetic synchrotron $\nu F_\nu$ spectrum peaks near $1.3\,\hbar\omega_c$, which would lower the April~2011 conditional $\min\Gamma_{\mathrm{fl}}\beta_{\mathrm{fl}}$ from $2.38$ to $\approx 1.83$, or $\beta_{\mathrm{fl}}\ge 0.878$). Under this benchmark identification in Model~1, the April~2011 super-flare peak ($E_{\mathrm{peak}} = 375\pm 26\text{ MeV} = 2.38\pm 0.17\,\Eburn$~\cite{Buehler2012}; $-1\sigma$ value $349\text{ MeV} = 2.22\,\Eburn$) and the March~2013 BB4 peak ($E_{\mathrm{cut}} = 484^{+409}_{-166}\text{ MeV} = 3.07^{+2.60}_{-1.05}\,\Eburn$~\cite{Mayer2013}; $-1\sigma$ value $318\text{ MeV} = 2.02\,\Eburn$) illustrate the three escape alternatives of Theorem~\ref{thm:burnoff}(4): sustaining such emission points to (i)~non-ideal reconnection layers ($\Evec\cdot\Bvec\neq 0$ or $|\Evec|\ge c|\Bvec|$)~\cite{Uzdensky2011,Cerutti2013}, (ii)~relativistic ideal-MHD bulk flow with conditional lower estimates $\Gamma_{\mathrm{fl}}\beta_{\mathrm{fl}} \ge 2.38$ ($\beta_{\mathrm{fl}}\ge 0.922$, or $\ge 0.911$ at $-1\sigma$) and $\Gamma_{\mathrm{fl}}\beta_{\mathrm{fl}} \ge 3.07$ ($\beta_{\mathrm{fl}}\ge 0.951$, or $\ge 0.896$ at $-1\sigma$), or (iii)~transient cooling ($\gamma(t_2)<\gamma(t_1)$) of pre-accelerated electrons entering a stronger-field region.
+
+\begin{table}[htbp]
+\centering
+\caption{Published gamma-ray flares of the Crab Nebula ($7$ of $18$ published records: $4$ landmark power-law flares for contextual energy reach plus $3$ fitted-peak/cutoff measurements) evaluated as conditional benchmark estimates against $\Eburn = 157.56\text{ MeV}$ under $E_{\mathrm{peak/cut}} \approx \hbar\omega_c$ ($\beta\to 1$). The $E_{\max}$ column explicitly distinguishes a published $3\sigma$ detection threshold ($>1000\text{ MeV}$ for Fermi-LAT Sept~2010), AGILE GeV-band contextual proxies ($1000^{\mathrm{b}}$, representing the $0.1$--$10\text{ GeV}$ observational band rather than a measured endpoint), and approximate spectral extents ($\sim 300$, $\sim 1000$, $\sim 700\text{ MeV}$). Square brackets in the rightmost two columns give $1\sigma$ ranges propagated from the published spectral errors; dashes denote power-law records without a fitted synchrotron peak/cutoff.}
+\label{tab:crab}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Flare Record & Instrument & Index & $E_{\mathrm{peak/cut}}$ & $E_{\max}$ & $E_{\mathrm{peak/cut}}/\Eburn$ & Conditional $\min\beta_{\mathrm{fl}}$ \\
+ & & & (MeV) & (MeV) & (cond.\ $\min\Gamma_{\mathrm{fl}}\beta_{\mathrm{fl}}$) & (ideal MHD, $\dot\gamma\ge 0$) \\
+\midrule
+2007 Oct~\cite{Tavani2011} & AGILE & $2.05\pm 0.13$ & --- & $1000^{\mathrm{b}}$ & --- & --- \\
+2009 Feb (soft)~\cite{Abdo2011} & Fermi-LAT & $4.30\pm 0.30$ & --- & $\sim 300$ & --- & --- \\
+2010 Sep~\cite{Tavani2011} & AGILE & $2.03\pm 0.18$ & --- & $1000^{\mathrm{b}}$ & --- & --- \\
+2010 Sep~\cite{Abdo2011} & Fermi-LAT & $2.70\pm 0.20$ & --- & $>1000$ & --- & --- \\
+2011 Apr Peak (F7)~\cite{Buehler2012} & Fermi-LAT & $1.27\pm 0.12$ & $375\pm 26$ & $\sim 1000$ & $2.38\;[2.22,2.55]$ & $0.922\;[0.911,0.931]$ \\
+2013 Mar BB4 Peak~\cite{Mayer2013} & Fermi-LAT & $1.70\pm 0.30$ & $484^{+409}_{-166}$ & $\sim 700$ & $3.07\;[2.02,5.67]$ & $0.951\;[0.896,0.985]$ \\
+2013 Mar BB7~\cite{Mayer2013} & Fermi-LAT & $2.00\pm 0.30$ & $291^{+192}_{-97}$ & $\sim 700$ & $1.85\;[1.23,3.07]$ & $0.879\;[0.776,0.951]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\subsection{Laser--electron collisions and astrophysical accelerators (Theorems~\ref{thm:hillas}, \ref{thm:phase_lc}, \ref{thm:qed})}
+\label{sec:laser_astro}
+
+Table~\ref{tab:laser} summarizes the $5$ retained shot groups ($1$ missed-overlap group of $4$ shots excluded per Cole et al.~\cite{Cole2018}) from the Astra-Gemini laser--electron experiments~\cite{Cole2018,Poder2018}. Beam-off and low-overlap controls show $0\%$ loss. For a linearly polarized, head-on ultrarelativistic Gaussian-intensity plane-wave pulse ($\tau_{\mathrm{FWHM}} = 45\text{ fs}, \lambda_0 = 0.800\,\mu\text{m}$ for~\cite{Cole2018}, where $a_{0,\mathrm{eff}} = 10.0\pm 2.0$ is the quantum-inferred value vs.\ classical $9$; $\tau_{\mathrm{FWHM}} = 42\text{ fs}, \lambda_0 = 0.785\,\mu\text{m}$ for~\cite{Poder2018}), integrating the 1D light-cone limit~\eqref{eq:lc_dipiazza} yields the benchmark fractional loss estimate $K/(1+K)$ with $K = \frac{1}{2}\sqrt{\pi/\ln 2}\,\tau_0\tau_{\mathrm{FWHM}}\omega_L^2\gamma_0 a_{0,\mathrm{eff}}^2$ (matching~\cite[Eq.~(1)]{Poder2018}), while multiplying $K$ by the frozen initial peak-$\chi$ Gaunt factor $g(\chi_{\mathrm{peak}})$ gives a heuristic ultrarelativistic QED benchmark estimate. In Cole et al.'s bright shots ($14.5\pm 3.6\%$ observed loss), both estimates ($15.2\%$ LL, $11.7\%$ QED) lie within experimental uncertainty; in the strongest collision shot (Poder et al.\ shot~d, $\gamma_0 \approx 3914$, $a_{0,\mathrm{eff}} = 10.0\pm 0.4$, $\chi \approx 0.24$--$0.25$), the classical LL benchmark ($38.7\%$, matching the $\sim 40\%$ reference in~\cite{Poder2018}) overpredicts the measured $\sim 30\%$ loss, which sits between classical LL ($38.7\%$) and the frozen peak-$\chi$ Ritus--Erber Gaunt estimate ($22.4\%$, $g(0.242) = 0.457 < 1$ by Theorem~\ref{thm:qed}(a)).
+
+
+\begin{table}[htbp]
+\centering
+\caption{Astra-Gemini laser--electron radiation-reaction shot groups ($5$ of $6$ published groups; beam-off and low-overlap controls kept separate) compared against benchmark head-on Gaussian-pulse estimates from the classical 1D light-cone limit~\eqref{eq:lc_dipiazza} and frozen initial peak-$\chi$ Ritus--Erber Gaunt suppression $g(\chi) < 1$ (Theorem~\ref{thm:qed}(a)). Cole~2018 rows report published group means and uncertainties ($a_{0,\mathrm{eff}} = 10.0\pm 2.0$ is the quantum-inferred value vs.\ classical $9$); Poder~2018 rows (marked $\ddagger$) are reconstructed benchmark estimates from~\cite[\S IV, Fig.~4]{Poder2018} using the $\approx 2\text{ GeV}$ high-energy reference spectrum endpoint (with nominal $\pm 5\%$ sensitivity scale) and reported approximate high-energy fractional losses ($\sim 30\%$, $\sim 20\%$, $\sim 0\%$), rather than three published paired energy measurements ($\dagger$ on shot~c marks a diagnostic misaligned-overlap $a_{0,\mathrm{eff}}$ estimate).}
+\label{tab:laser}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Shot Group & $N$ & $E_{\mathrm{init}}$ & $a_{0,\mathrm{eff}}$ & $\chi_{\mathrm{comp}}$ & $g(\chi)$ & Loss (obs./est.) & Benchmark est. \\
+ & & (MeV) & & & & (\%) & (LL / QED, \%) \\
+\midrule
+Cole~2018 beam-off~\cite{Cole2018} & $10$ & $550\pm 20$ & $0.0$ & $0.000$ & $1.000$ & $0.0$ & $0.0$ / $0.0$ \\
+Cole~2018 bright~\cite{Cole2018} & $4$ & $550\pm 20$ & $10.0\pm 2.0$ & $0.065$ & $0.738$ & $14.5\pm 3.6$ & $15.2$ / $11.7$ \\
+Poder~2018 shot~b (ctrl)$^\ddagger$~\cite{Poder2018} & $1$ & $2000\pm 100^\ddagger$ & $0.0$ & $0.000$ & $1.000$ & $\approx 0^\ddagger$ & $0.0$ / $0.0$ \\
+Poder~2018 shot~c$^\ddagger$~\cite{Poder2018} & $1$ & $2000\pm 100^\ddagger$ & $7.5\pm 1.5^\dagger$ & $0.181^\dagger$ & $0.523$ & $\approx 20^\ddagger$ & $26.2$ / $15.7$ \\
+Poder~2018 shot~d$^\ddagger$~\cite{Poder2018} & $1$ & $2000\pm 100^\ddagger$ & $10.0\pm 0.4$ & $0.242$ & $0.457$ & $\approx 30^\ddagger$ & $38.7$ / $22.4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:astro} maps $7$ canonical Galactic and extragalactic accelerators spanning $11.3$ decades in radius ($R = 1.57\times 10^6\text{ m}$ to $3.1\times 10^{17}\text{ m}$) onto the Theorem~\ref{thm:hillas}(a) curvature and linear benchmark scales $E_{\mathrm{curv}} = mc^2\gcurv$ and $E_{\mathrm{lin}} = mc^2\Dlin$, alongside the local synchrotron-balance scale $E_{\mathrm{sync}} \equiv mc^2\sqrt{3\beta_{\mathrm{eff}}mc/(2 r_q|q|B)}$ (equating $|q|E_0$ to $\frac{2}{3}r_q mc^2\gamma^2(|q|B/mc)^2$), using adopted literature order-of-magnitude values of $(R, B, \beta_{\mathrm{eff}})$ with $E_0 = \beta_{\mathrm{eff}}cB$. Because four inferred particle energies are observational lower limits marked $\ge$ or $>$ and astrophysical $(R,B,\beta_{\mathrm{eff}})$ carry large model uncertainties---for instance, Crab PWN sizes $R = 0.025$--$0.1\text{ pc}$ span $E_{\mathrm{lin}} \approx 830$--$3315\text{ TeV}$, Vela's $E_{\mathrm{curv}} = 20.5\text{ TeV}$ rests on $\beta_{\mathrm{eff}} = 0.1$ while its observed $E_e \ge 20.4\text{ TeV}$ allows model-dependent energies above $20.5\text{ TeV}$~\cite{HESS2023Vela}, and for LHAASO~J2032$+$4102's $1.42\pm 0.13\text{ PeV}$ photon inverting the fixed-target $pp\to pp\pi^0\to pp+2\gamma$ kinematic endpoint of~\cite[Eq.~(10)]{Kafexhiu2014} gives $T_{p,\min} = 1{,}420{,}000.47\text{ GeV}$ and total proton energy $E_{p,\min} = 1{,}420{,}001.41\text{ GeV}$ ($\ge 1420\text{ TeV}$, or $\ge 1290\text{ TeV}$ at $-1\sigma$), whereas characteristic hadronic modeling estimates ($E_p \sim 10 E_\gamma \approx 14\text{ PeV}$) exceed the nominal $3.70\text{ PeV}$ linear scale---Table~\ref{tab:astro} serves as a conditional scale comparison rather than a source-by-source compliance proof. For the nominal parameters, the quiescent Crab Nebula PeVatron ($E_{e,\mathrm{cut}} \approx 2.15\text{ PeV}$~\cite{LHAASO2021Crab}) reaches $49.2\%$ of $E_{\mathrm{curv}}$ (while exceeding $E_{\mathrm{sync}} = 1.84\text{ PeV}$ by $1.17\times$), the Vela pulsar's $20\text{ TeV}$ pulsed component ($E_e \ge 20.4\text{ TeV}$~\cite{HESS2023Vela}) gives a nominal ratio $\ge 0.994$ relative to the curved-orbit scale $E_{\mathrm{curv}} = 20.5\text{ TeV}$ at $R_{\mathrm{LC}}$ (while the all-orbit linear scale is $E_{\mathrm{lin}} = 1160\text{ TeV}$, and $E_{\mathrm{sync}}$ is exceeded by $281\times$ in Vela, $166\times$ in the Crab pulsar, and---under an illustrative $E_e = 100\text{ TeV}$ VHE leptonic test scale paired with the EHT Paper~VIII horizon-scale field $B\approx 10\text{ G}$~\cite{EHT2021M87}---by $9.2\times$ in M87, where near-horizon EHT multiwavelength models span lower leptonic energies $\sim 2$--$5\text{ TeV}$ alongside $>100\text{ TeV}$ protons so the M87 entry is an illustrative leptonic scale benchmark rather than a required electron energy), and the proton accelerators Cas~A~\cite{Abeysekara2020CasA} and LHAASO~J2032$+$4102~\cite{Cao2021LHAASO} illustrate the $(m_p/m_e)\approx 1836\times$ elevation of $E_{\mathrm{curv}}$ implied by the mass-independence of $\gcurv$.
+
+\begin{table}[htbp]
+\centering
+\caption{Canonical astrophysical accelerators (adopted literature order-of-magnitude scale estimates for $(R, B, \beta_{\mathrm{eff}})$ with $E_0 = \beta_{\mathrm{eff}}cB$, where parsec-scale radii $0.1, 2.5, 10\text{ pc}$ are used unrounded in the energy columns; leptonic and hadronic species separated) placed on the Theorem~\ref{thm:hillas}(a) curvature ($E_{\mathrm{curv}}$), linear ($E_{\mathrm{lin}}$), and local synchrotron-balance ($E_{\mathrm{sync}} = mc^2\sqrt{3\beta_{\mathrm{eff}}mc/(2 r_q|q|B)}$) scales (the classical non-radiative Hillas scale is $E_{\mathrm{Hillas}} = |q|cBR = E_{\mathrm{lin}}/(2\beta_{\mathrm{eff}})$). Entries marked $\ge$ denote observational lower limits or kinematic thresholds, with all lower-bound ratios rounded \emph{downward}: for LHAASO~J2032$+$4102, inverting the fixed-target $pp\to pp\pi^0\to pp+2\gamma$ endpoint~\cite[Eq.~(10)]{Kafexhiu2014} for $E_\gamma = 1.42\text{ PeV}$~\cite{Cao2021LHAASO} gives exact total proton threshold $E_{p,\min} = 1420.0014\text{ TeV}$ (ratio $5.44988\times 10^{-5} \ge 5.44\times 10^{-5}$; distinct from hadronic modeling scales $\sim 14\text{ PeV}$); for M87 Core ($^\dagger$), $R$ and $B$ follow EHT Paper~VIII~\cite{EHT2021M87} while $E_e = 100\text{ TeV}$ is an illustrative VHE leptonic test scale.}
+\label{tab:astro}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Source & Sp. & $R$ & $B$ & $\beta_{\mathrm{eff}}$ & $E_{\mathrm{part,inf}}$ & $E_{\mathrm{sync}}$ & $E_{\mathrm{curv}}$ & $E_{\mathrm{lin}}$ & $E_{\mathrm{part}}/E_{\mathrm{curv}}$ \\
+ & & (m) & (T) & & (TeV) & (TeV) & (TeV) & (TeV) & \\
+\midrule
+Crab PWN~\cite{LHAASO2021Crab} & $e^\pm$ & $3.09\!\times\!10^{15}$ & $1.12\!\times\!10^{-8}$ & $0.16$ & $2150$ & $1840$ & $4366$ & $3315$ & $0.492$ \\
+Crab Pulsar~\cite{MAGIC2016Crab} & $e^\pm$ & $1.57\!\times\!10^{6}$ & $100$ & $0.10$ & $\ge 2.55$ & $0.015$ & $26.9$ & $9413$ & $\ge 0.094$ \\
+Vela Pulsar~\cite{HESS2023Vela} & $e^\pm$ & $4.30\!\times\!10^{6}$ & $4.5$ & $0.10$ & $\ge 20.4$ & $0.073$ & $20.5$ & $1160$ & $\ge 0.994$ \\
+RX~J1713~\cite{HESS2018RXJ1713} & $e^\pm$ & $3.09\!\times\!10^{17}$ & $10^{-9}$ & $0.01$ & $50$ & $1539$ & $11933$ & $1850$ & $0.004$ \\
+Cas~A SNR~\cite{Abeysekara2020CasA} & $p$ & $7.71\!\times\!10^{16}$ & $1.5\!\times\!10^{-8}$ & $0.017$ & $\ge 6.0$ & $1.75\!\times\!10^9$ & $2.46\!\times\!10^7$ & $11795$ & $\ge 2.43\!\times\!10^{-7}$ \\
+LHAASO~J2032~\cite{Cao2021LHAASO} & $p$ & $3.09\!\times\!10^{17}$ & $2\!\times\!10^{-9}$ & $0.01$ & $\ge 1420$ & $3.67\!\times\!10^9$ & $2.61\!\times\!10^7$ & $3700$ & $\ge 5.44\!\times\!10^{-5}$ \\
+M87 Core$^\dagger$~\cite{EHT2021M87} & $e^\pm$ & $4.80\!\times\!10^{13}$ & $10^{-3}$ & $0.50$ & $100^\dagger$ & $10.9$ & $12515$ & $1.44\!\times\!10^7$ & $0.008$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Scope and open questions}
+\label{sec:discussion}
+
+Our theorems establish exact non-perturbative laws for the prescribed-field classical and continuous mean-power QED-Gaunt dynamical models (Models~1--3). Three boundaries of applicability are essential: (i)~Model~3 incorporates the exact mean-power Ritus--Erber quantum suppression $g(\chi)$ but omits discrete stochastic photon emission (straggling / quantum quenching) and Breit--Wheeler pair cascades~\cite{Blackburn2020,Gonoskov2022}, which permit rare trajectories to exceed continuous-drag ceilings; moreover, although the mathematical Model~3 bounds and numerical stress tests extend to $\chi = 10^{10}$, perturbative strong-field QED is conjectured to break down once $\alpha\chi^{2/3} \gtrsim 1$ ($\chi \gtrsim 1.6\times 10^3$) and the locally-constant-field rate requires the photon formation length to remain much smaller than the local bending radius $\delta$; (ii)~Theorem~\ref{thm:phase_lc}(a) holds for prescribed external sources $(\rho_{\mathrm{ext}},\Jvec_{\mathrm{ext}})$ in $(\xvec,\pvec)$ coordinates (whereas self-consistent Vlasov--Maxwell--LL plasma backreaction couples $(\Evec,\Bvec)$ to the evolving distribution function); and (iii)~Theorem~\ref{thm:hillas}(b) applies to static uniform fields with $\varepsilon_E < 1$, leaving spatially inhomogeneous full-LL derivative-force ceilings open.
+
+\begin{openquestion}[Full Covariant LL Ceiling in Inhomogeneous 3D Fields]
+\label{oq:inhom_ll}
+Does there exist an explicit non-asymptotic ceiling analogous to Theorem~\ref{thm:hillas}(b) for the full covariant Landau--Lifshitz equation~\eqref{eq:model2_cov} in spatially and temporally inhomogeneous 3D vacuum Maxwell fields $(\Evec(\xvec,t),\Bvec(\xvec,t))$ with bounded $|\Evec|\le E_0$, $|\Bvec|\le B_0$, and bounded field gradients, without restricting to $\frac{\dd\Evec}{\dd t}=\frac{\dd\Bvec}{\dd t}=\mathbf{0}$?
+\end{openquestion}
+
+\begin{openquestion}[Optimal Crossover Constant in Theorem~\ref{thm:hillas}(a)]
+\label{oq:crossover}
+In the relativistic classical limit $\varepsilon_E \to 0^+$ at fixed $\eta = \Dlin/\gcurv \in (0,\infty)$ and fixed injection energy ($\gamma_0/\gcurv \to 0$, e.g., $\gamma_0 = 1$), Theorem~\ref{thm:hillas}(a) is asymptotically sharp ($1.000$) as $\eta\to 0^+$ and $\eta\to\infty$ and globally tight within a factor $< 1.668$ via the smooth $C^\infty$ off-center circle-plus-chord construction. What is the exact supremum of $\liminf_{\varepsilon_E\to 0^+}\gamma_{\max}/\gcurv$ over all admissible 3D trajectories in $\overline{B_R}$ with $\gamma_0 = 1$ at $\eta = O(1)$, and is the optimal extremal orbit planar?
+\end{openquestion}
+
+\begin{openquestion}[Stochastic QED Tail Probability Beyond Theorem~\ref{thm:qed}(b)]
+\label{oq:stochastic}
+In the discrete Markov-jump nonlinear Compton scattering process corresponding to Model~3 at $\chi \gtrsim 1$, let $\gamma_{\mathrm{QED,bound}}$ denote the corresponding deterministic Model~3 ceiling from Theorem~\ref{thm:qed}(b)(iii) or~(iv); what is the sharp exponential tail bound on $\mathbb{P}(\gamma_{\max} > (1+\epsilon)\gamma_{\mathrm{QED,bound}})$ inside a bounded accelerator volume $\overline{B_R}$?
+\end{openquestion}
+
+\begin{openquestion}[Self-Consistent Vlasov--Maxwell--LL Entropy Production]
+\label{oq:vlasov}
+In a self-consistent neutral electron--positron or electron--ion plasma governed by the Vlasov--Maxwell--Landau--Lifshitz system, can the local source term $\frac{\tau_0 q}{\varepsilon_0 m}(\rho_{\mathrm{ext}}-\vvec\cdot\Jvec_{\mathrm{ext}}/c^2)$ in~\eqref{eq:div6d} ever overcome the radiative contraction term to produce net phase-space expansion over a macroscopic kinetic domain?
+\end{openquestion}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\appendix
+\section{Proof of Theorem \texorpdfstring{\ref{thm:hillas}}{1}}
+\label{app:proof1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hillas}(a)]
+\textbf{Step 1.} \emph{Zero electric field.} If $E_0 = 0$, Model~1~\eqref{eq:model1} gives $\dot\gamma = -\beta^2\Prad/(mc^2) \le 0$, so $\gamma_{\max} = \gamma_0$. Assume $E_0 > 0$ henceforth.
+
+\smallskip\noindent\textbf{Step 2.} \emph{Excursion interval strictly away from rest.} Fix $\Lambda > 1$ and set $\gamma_* \equiv \max(\gamma_0, \Phihat^{-1}(\Lambda\gcurv^4)) > 1$. If $\gamma_{\max} \le \gamma_*$, the fixed-$\Lambda$ candidate on the right-hand side of~\eqref{eq:thm1a} holds trivially (and taking $\inf_{\Lambda>1}$ after combining both branches yields~\eqref{eq:thm1a}). Otherwise $\gamma_{\max} > \gamma_* \ge \gamma_0$. By continuity and compactness~\cite{Rudin1976}, choose $t_2 \in (t_0, t_1]$ with $\gamma(t_2) = \gamma_{\max}$ and define $t_1^* \equiv \max\{t \in [t_0, t_2] : \gamma(t) = \gamma_*\}$. Then $\gamma(t) \ge \gamma_* > 1$ on $[t_1^*, t_2]$, so $v(t) = c\sqrt{1 - \gamma(t)^{-2}} \ge c\sqrt{1 - \gamma_*^{-2}} > 0$ throughout $[t_1^*, t_2]$ (no rest points occur). Thus $s(t) = \int_{t_1^*}^t v(\tau)\dd\tau$ is a $C^2$ diffeomorphism onto $[0, L]$ ($L > 0$).
+
+\smallskip\noindent\textbf{Step 3.} \emph{Curvature--transverse-force identity.} Since $\pvec = p\that$ with $p = \gamma mv > 0$, $\dot{\pvec} = \dot{p}\that + pv\that'(s)$ with $\that'(s)\perp\that$. Under Model~1~\eqref{eq:model1}, the spatial drag $-(\Prad/c^2)\vvec$ is collinear with $\that$; projecting onto $\that^\perp$ and taking Euclidean norms gives $pv\kappa(s) = |q||\wvec|$, hence $|\wvec| = \frac{\gamma m c^2 \beta^2}{|q|}\kappa(s)$ (valid also where $\kappa = 0$, without invoking a principal normal).
+
+\smallskip\noindent\textbf{Step 4.} \emph{Arc-length energy inequality.} Because $\weff^2 = \gamma^{-2}E_\parallel^2 + |\wvec|^2 \ge |\wvec|^2$, we obtain $\Prad \ge \frac{2}{3}r_q m c^3 \gamma^4 \beta^4 \kappa^2$. Dividing $\dot\gamma = \frac{q}{mc}\Evec\cdot\betavec - \beta^2\Prad/(mc^2)$ by $v = c\beta > 0$ and using $|\Evec\cdot\betavec| \le E_0\beta$ gives
+\begin{equation}
+\label{eq:dg_ds_m1}
+\frac{\dd\gamma}{\dd s} \;\le\; \calE - \frac{2}{3}r_q \Phihat(\gamma(s))\kappa(s)^2, \qquad \calE \equiv \frac{|q|E_0}{mc^2}.
+\end{equation}
+
+\smallskip\noindent\textbf{Step 5.} \emph{Application of Lemma~\ref{lem:ball_curv}.} Note $\Phihat'(\gamma) = (\gamma^2-1)^{3/2}(4\gamma^2+1)/\gamma^2 > 0$ for $\gamma > 1$. On $[0,L]$, $\gamma(s)\ge\gamma_*$ implies $\Phihat(\gamma(s)) \ge \Phihat(\gamma_*) \ge \Lambda\gcurv^4 = \Lambda\frac{3\calE R^2}{2 r_q}$. Integrating~\eqref{eq:dg_ds_m1} over $[0,L]$ and applying~\eqref{eq:lem0_base} yields
+\begin{equation*}
+\gamma_{\max} - \gamma_* \;\le\; \calE\left(L - \Lambda\frac{(L - 2R)_+^2}{L}\right).
+\end{equation*}
+
+\smallskip\noindent\textbf{Step 6.} \emph{Exact length optimization.} If $L \le 2R$, the right-hand side is $\le 2\calE R = \Dlin < \Dlin\frac{2\Lambda}{\Lambda+\sqrt{\Lambda(\Lambda-1)}}$. If $L > 2R$, let $u = L/(2R) > 1$. The function $f(u) = u - \Lambda(u-1)^2/u$ satisfies $f''(u) = -2\Lambda/u^3 < 0$ and attains its unique maximum at $u_* = \sqrt{\Lambda/(\Lambda-1)}$ with $f(u_*) = \frac{2\Lambda}{\Lambda+\sqrt{\Lambda(\Lambda-1)}}$. Taking the infimum over $\Lambda > 1$ proves~\eqref{eq:thm1a}.
+
+\smallskip\noindent\textbf{Step 7.} \emph{Asymptotic sharpness and constructive global lower bound.} On a boundary circle of radius $R$ with tangential drive $\sgn(q)\Evec\cdot\that = E_0$ and matching perpendicular magnetic field, Model~1 gives $\frac{\dd\gamma}{\dd s} = \calE(1-\varepsilon_E\beta) - \frac{2r_q}{3R^2}\Phihat(\gamma)$, whose steady state is $\gamma_{\mathrm{circ}} = \Phihat^{-1}((1-\varepsilon_E\beta_{\mathrm{circ}})\gcurv^4)$; as $\varepsilon_E\to 0^+$ and $\Dlin/\gcurv\to 0^+$, choosing any $\Lambda\to 1^+$ sends the bound-to-actual ratio to $1$ (since $2\Lambda/[\Lambda+\sqrt{\Lambda(\Lambda-1)}] \le 2$). 
+
+Along a straight diameter of length $2R$ ($\Bvec\equiv\mathbf{0}$, $\gamma_0=1$), $\frac{\dd\gamma}{\dd s} = \calE(1-\varepsilon_E\beta) \ge \calE(1-\varepsilon_E)$ gives $\gamma_{\max}-1 \ge (1-\varepsilon_E)\Dlin$; choosing $\Lambda = (\Dlin/\gcurv)^{4/3}$ as $\Dlin\to\infty$, $\Dlin/\gcurv\to\infty$, $\varepsilon_E\to 0^+$ sends the ratio to $1$. 
+
+Finally, for any $\rho = r/R\in(0,1)$ and $\delta\in(0,1/2)$, set $R_\delta \equiv (1-\delta)R$ and $r_\delta \equiv \rho R_\delta$. The off-center circle of radius $r_\delta$ centered at $(x_c, y_c) = \bigl(-\frac{2(1-\rho)^{3/2}}{2-\rho}R_\delta,\,\frac{\rho(1-\rho)}{2-\rho}R_\delta\bigr)$ satisfies $\sqrt{x_c^2+y_c^2}+r_\delta = R_\delta$ and meets the horizontal chord $\xvec_0(u) = (x_c+u,\,y_c-r_\delta,\,0)$ of length $L_{\mathrm{str},\delta} = 2\sqrt{1-\rho}\,R_\delta$ tangentially inside $\overline{B_{R_\delta}}$. 
+
+To ensure strict $C^\infty$ admissibility in Model~1 with no curvature jump, fix a non-increasing $C^\infty$ bump $\phi:[0,1]\to[0,1]$ with $\phi(0)=1$, $\phi(1)=0$, and all derivatives vanishing at $0,1$, choose ramp length $\ell \equiv \frac{\delta r_\delta R}{2(R+r_\delta)}$, and define the $C^\infty$ planar curvature profile $\kappa(s) = 1/r_\delta$ on $[0,S_1]$ ($S_1 = 2\pi N r_\delta$ ending at $(x_c,y_c-r_\delta,0)$ with heading $\theta=0$), $\kappa(s) = r_\delta^{-1}\phi((s-S_1)/\ell)$ on $[S_1,S_1+\ell]$, and $\kappa(s) = 0$ on $[S_1+\ell, S_1+\ell+L_{\mathrm{str},\delta}]$. Since the ramp adds turning angle $\theta_1 = \int_{S_1}^{S_1+\ell}\kappa\dd s \le \ell/r_\delta$ and displacement $\le\ell$, the triangle inequality gives $|\xvec(S_1+\ell+u)| \le |\xvec_0(u)| + \ell + L_{\mathrm{str},\delta}\theta_1 \le (1-\delta)R + \ell(1+2R/r_\delta) < R$ for all $u\in[0,L_{\mathrm{str},\delta}]$, keeping the entire $C^\infty$ curve strictly inside $B_R$. 
+
+Starting from any fixed $\gamma_0 > 1$ (so $\gamma(s)>1$ and $t(s)=\int_0^s v(\sigma)^{-1}\dd\sigma$ is a $C^\infty$ diffeomorphism; to start from rest $\gamma_0 = 1$, prepend a straight boost of length $\ell_0 = \frac{1}{4}\delta R$ under constant $\Evec = \sgn(q)E_0\xhat, \Bvec = \mathbf{0}$---where $\gamma^2\weff^2 = E_0^2$ makes the Model~1 drag smooth in $\pvec$ at $\pvec = \mathbf{0}$ and brings $\gamma > 1$ strictly---followed by a $C^\infty$ curvature ramp-up of length $\ell_1 = \frac{1}{4}\delta R$ via $1-\phi$, rigidly placed so its endpoint joins $(x_c, y_c - r_\delta, 0)$ tangentially with heading $\theta = 0$; since the combined boost and ramp-up have total arc length $\frac{1}{2}\delta R$, every point on them lies within distance $\frac{1}{2}\delta R$ of $(x_c, y_c - r_\delta, 0) \in \overline{B_{R_\delta}}$ and hence strictly inside $B_{(1-\delta/2)R} \subset B_R$), the spatially uniform $C^\infty$-in-time fields $\Evec(\xvec,t) = \sgn(q)E_0\that(s(t))$ and $\Bvec(\xvec,t) = -\sgn(q)\frac{\gamma(s(t))mv(s(t))}{|q|}\kappa(s(t))\zhat$ satisfy $|\Evec|\equiv E_0$ and drive the exact Model~1 solution $\frac{\dd\gamma}{\dd s} = \calE(1-\varepsilon_E\beta) - \frac{2}{3}r_q\Phihat(\gamma)\kappa(s)^2$ (Model~1 requires only bounded prescribed fields; if Faraday's law is also desired, replacing $\Evec(\xvec,t)$ by $\Evec(t) - \frac{1}{2}\dot{\Bvec}(t)\times(\xvec-\xvec(t))$ satisfies $\nabla\times\Evec = -\partial_t\Bvec$ identically while leaving $\Evec(\xvec(t),t)$ and the trajectory unchanged). 
+
+Choosing $N$ large brings $\gamma(S_1) \ge (1-\delta)\gamma_{\mathrm{circ}}(r_\delta)$ from below; on the ramp $[S_1,S_1+\ell]$, $0\le\kappa(s)\le 1/r_\delta$ guarantees $\frac{\dd\gamma}{\dd s}\ge 0$ whenever $\gamma\le\gamma_{\mathrm{circ}}(r_\delta)$, so $\gamma(S_1+\ell)\ge\gamma(S_1)$ with no net decrease in Lorentz factor; accelerating along the straight chord then yields $\gamma_{\max} \ge (1-\delta)\gamma_{\mathrm{circ}}(r_\delta) + (1-\varepsilon_E)(1-\delta)\sqrt{1-\rho}\,\Dlin$. 
+
+Since $\varepsilon_E = \Dlin^2/(4\gcurv^4) = \eta^2/(4\gcurv^2)$ for $\eta \equiv \Dlin/\gcurv \in (0,\infty)$, taking $\varepsilon_E \to 0^+$ with $\delta = \delta(\varepsilon_E) \to 0^+$ (e.g., $\delta = \sqrt{\varepsilon_E}$) at fixed $\eta > 0$ forces $\gcurv,\Dlin \to \infty$ (so $\gamma_0/\gcurv\to 0$ for any fixed $\gamma_0$), reducing the normalized ceiling~\eqref{eq:thm1a} to $U(\eta) = \inf_{\Lambda > 1}\bigl[\Lambda^{1/4} + \eta\frac{2\Lambda}{\Lambda+\sqrt{\Lambda(\Lambda-1)}}\bigr]$ and (after optimizing $\rho=(1+\eta^2)^{-1}$) yielding $\liminf_{\varepsilon_E\to 0^+}\gamma_{\max}^*/\gcurv \ge \sqrt{1+\eta^2}$. Substituting $u \equiv \sqrt{1 - 1/\Lambda} \in (0,1)$ gives $a(u) \equiv \Lambda^{1/4} = (1-u^2)^{-1/4}$, $b(u) \equiv \frac{2\Lambda}{\Lambda+\sqrt{\Lambda(\Lambda-1)}} = \frac{2}{1+u}$, and $U(\eta) = \inf_{u\in(0,1)}[a(u) + \eta b(u)]$. By Cauchy--Schwarz, for every $\eta > 0$ and every $u \in (0,1)$,
+\begin{equation*}
+\frac{U(\eta)}{\sqrt{1+\eta^2}} \;\le\; F(\eta,u) \;\equiv\; \frac{a(u) + \eta b(u)}{\sqrt{1+\eta^2}} \;\le\; H(u) \;\equiv\; \sqrt{(1-u^2)^{-1/2} + \frac{4}{(1+u)^2}},
+\end{equation*}
+with equality in the second inequality uniquely at $\eta(u) \equiv b(u)/a(u) = 2(1-u^2)^{1/4}/(1+u)$. Evaluating at the single rational witness $u = 2/3$ ($\Lambda = 9/5$) establishes the global upper bound $\sup_{\eta>0} U(\eta)/\sqrt{1+\eta^2} \le H(2/3) = \sqrt{3/\sqrt{5} + 36/25} \approx 1.66783 < 1.668$ (elementary check: $1.668^2 - 36/25 = 1.342224$ and $5\times 1.342224^2 = 9.007826\dots > 9$). Moreover, $(H^2)'(u) = u(1-u^2)^{-3/2} - 8(1+u)^{-3}$ increases strictly from $-8$ to $+\infty$ on $(0,1)$, giving a unique global minimizer $u_* \in (0,1)$ solving $u_*^2(1+u_*)^3 = 64(1-u_*)^3$ ($u_* \approx 0.676838$, $\eta_* = \eta(u_*) \approx 1.023333$, $M_* = H(u_*) \approx 1.667644$). Because $a''(u) = (3u^2+2)/[4(1-u^2)^{9/4}] > 0$ and $b''(u) = 4/(1+u)^3 > 0$, $u \mapsto F(\eta_*,u)$ is strictly convex on $(0,1)$ with $\sqrt{1+\eta_*^2}\,\partial_u F(\eta_*,u_*) = \frac{1}{2a(u_*)}(H^2)'(u_*) = 0$, proving exact minimax equality:
+\begin{equation*}
+\sup_{\eta > 0}\frac{U(\eta)}{\sqrt{1+\eta^2}} \;=\; \frac{U(\eta_*)}{\sqrt{1+\eta_*^2}} \;=\; \min_{u\in(0,1)}\sqrt{(1-u^2)^{-1/2} + \frac{4}{(1+u)^2}} \;=\; M_* \;\approx\; 1.667644 \;<\; 1.668.
+\end{equation*}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hillas}(b)]
+\textbf{Step 1.} \emph{Exact signed-$q$ Schott-renormalized energy identity.} Set $a \equiv q/(mc)$, $\mathbf{b} \equiv c\Bvec$, $h \equiv \Evec\cdot\betavec$, and $W \equiv \weff^2$. For static uniform fields ($\frac{\dd\Evec}{\dd t}=\frac{\dd\Bvec}{\dd t}=\mathbf{0}$), differentiating $\tilde\gamma = \gamma - \tau_0 a \Evec\cdot\uvec$ along Model~2~\eqref{eq:model2_cov} yields identically
+\begin{equation}
+\label{eq:schott_exact}
+\dot{\tilde\gamma} \;=\; a h - \tau_0 a^2(1 - \tau_0 a h)\gamma^2 W - \tau_0^2 a^3\!\left[h(|\Evec|^2 - |\mathbf{b}|^2) + (\Evec\cdot\mathbf{b})(\betavec\cdot\mathbf{b})\right].
+\end{equation}
+
+\smallskip\noindent\textbf{Step 2.} \emph{Tight BAC-CAB cubic bound.} If $E_0 = 0$, $\tilde\gamma = \gamma$ and $\dot\gamma = -\tau_0 a^2\gamma^2 W \le 0$. For $E_0 > 0$, $|\tau_0 a h| \le \varepsilon_E\beta \le \varepsilon_E < 1$ implies $1 - \tau_0 a h \ge 1 - \varepsilon_E > 0$. Using the vector triple-product identity $(\betavec\times\mathbf{b})\times\mathbf{b} = (\betavec\cdot\mathbf{b})\mathbf{b} - |\mathbf{b}|^2\betavec$, the cubic bracket in~\eqref{eq:schott_exact} equals $\Evec\cdot[h\Evec + (\betavec\times\mathbf{b})\times\mathbf{b}]$, whose magnitude is at most $\beta E_0(E_0^2 + c^2 B_0^2)$ for both signs of $q$. Hence
+\begin{equation}
+\label{eq:schott_ineq}
+\dot{\tilde\gamma} \;\le\; |a|E_0(1 + \varepsilon_E^2 + \varepsilon_B^2)\beta - \tau_0(1-\varepsilon_E)a^2\gamma^2|\wvec|^2.
+\end{equation}
+
+\smallskip\noindent\textbf{Step 3.} \emph{Transverse force lower bound.} Projecting Model~2's static force onto $\that^\perp$ for $\betavec\neq\mathbf{0}$ gives $\Fvec_{\mathrm{LL},\perp} = q\wvec + \tau_0\frac{q^2}{mc}[c B_\parallel(\wvec\times\that) + \beta E_\parallel\wvec + \gamma^{-2}E_\parallel(\that\times c\Bvec)]$. Taking Euclidean norms yields $pv\kappa \le |q|(A|\wvec| + \varepsilon_E\gamma^{-2}cB_0)$, and therefore $|\wvec| \ge A^{-1}\frac{\gamma mc^2\beta^2}{|q|}(\kappa - \kappa_D(\gamma))_+$.
+
+\smallskip\noindent\textbf{Step 4.} \emph{Excursion above $\tilde\gamma_*$ and shifted Lemma~\ref{lem:ball_curv}.} Fix any admissible $\tilde\gamma_*$. If $\tilde\gamma_{\max}\le\tilde\gamma_*$ the claim is immediate. Otherwise let $t_2$ maximize $\tilde\gamma$ and $t_1^* = \max\{t\in[t_0,t_2]:\tilde\gamma(t)=\tilde\gamma_*\}$. On $[t_1^*,t_2]$, $\tilde\gamma(t)\ge\tilde\gamma_*$ implies $\gamma(t) \ge \tilde\gamma(t)/(1+\varepsilon_E) \ge \gamma_* > 1$ (zero rest points), $\Phi(\gamma(t))\ge\Phi(\gamma_*)$, and $\kappa_D(\gamma(t))\le\kappa_D(\gamma_*)$. Dividing~\eqref{eq:schott_ineq} by $v = c\beta > 0$, substituting Step~3, integrating over $[0,L]$, and applying~\eqref{eq:lem0_shift} with $\eta_* = 1 - \kappa_D(\gamma_*)R > 0$ gives
+\begin{equation*}
+\tilde\gamma_{\max} - \tilde\gamma_* \;\le\; \calE_{\mathrm{eff}} L - \frac{2r_q(1-\varepsilon_E)\Phi(\gamma_*)}{3 A^2}\frac{(\eta_* L - 2R)_+^2}{L R^2}
+= \frac{\calE_{\mathrm{eff}}}{\eta_*}\left(\eta_* L - \Lambda_{\mathrm{eff}}\frac{(\eta_* L - 2R)_+^2}{\eta_* L}\right),
+\end{equation*}
+with $\Lambda_{\mathrm{eff}} = \frac{2r_q(1-\varepsilon_E)\eta_*^2\Phi(\gamma_*)}{3 A^2\calE_{\mathrm{eff}} R^2} > 1$. Maximizing over $u = \eta_* L/(2R)\ge 1$ exactly as in Part~(a) Step~6 and applying $(1-\varepsilon_E)\gamma_{\max}\le\tilde\gamma_{\max}$ proves~\eqref{eq:thm1b}.
+
+\smallskip\noindent\textbf{Step 5.} \emph{Uniform relative convergence of the optimized ceiling.} Let $G \equiv \gcurv$, $d \equiv \varepsilon_B\sqrt{\varepsilon_E}/G \ge 0$, $D \equiv 1+\varepsilon_E^2+\varepsilon_B^2 \ge 1$, $f(\Lambda) \equiv 2\Lambda/[\Lambda+\sqrt{\Lambda(\Lambda-1)}]$ (strictly decreasing on $(1,\infty)$), and $B_\Phi \equiv \inf_{\Lambda>1}\{\max(\gamma_0,\Phi^{-1}(\Lambda G^4)) + \Dlin f(\Lambda)\}$. Since $f$ is strictly decreasing, $B_\Phi = \inf_{x > \max(\gamma_0,\Phi^{-1}(G^4))}\{x + \Dlin f(\Phi(x)/G^4)\}$. Let $B_{1\mathrm{b}}$ be the infimum over admissible $\tilde\gamma_*$ of the right-hand side of~\eqref{eq:thm1b} divided by $1-\varepsilon_E$. For any $\gamma > \Phi^{-1}(G^4)$, $\Phi(\gamma) = \gamma^4\beta^3 > G^4$ implies $\gamma^3\beta^2 > \gamma^3\beta^{9/4} > G^3$, so $\kappa_D(\gamma)R = \varepsilon_B\Dlin/(2\gamma^3\beta^2) = \varepsilon_B\sqrt{\varepsilon_E}\,G^2/(\gamma^3\beta^2) \le d$ (equality iff $B_0=0$) and hence $\eta_*(\gamma) \ge 1-d$. Moreover, for every $s \ge 1$ and $x > 1$, $\Phi(sx)/(s^4\Phi(x)) = [1 + (s^2-1)/(s^2(x^2-1))]^{3/2} \ge 1$. 
+
+For the upper comparison (assuming $\varepsilon_E < 1$ and $d < 1$), set $K \equiv A^2 D/[(1-\varepsilon_E)(1-d)^2] \ge 1$; for any $x > \max(\gamma_0,\Phi^{-1}(G^4))$, choosing $\gamma_* \equiv K^{1/4}x$ and $\tilde\gamma_* \equiv (1+\varepsilon_E)\gamma_*$ satisfies $\tilde\gamma_* > (1+\varepsilon_E)\max(\gamma_0,1) \ge \max(\tilde\gamma(t_0),1+\varepsilon_E)$, $\eta_*(\gamma_*) \ge 1-d > 0$, and $\Lambda_{\mathrm{eff}}(\gamma_*) = \frac{(1-\varepsilon_E)\eta_*(\gamma_*)^2}{A^2 D}\frac{\Phi(\gamma_*)}{G^4} \ge \frac{\Phi(x)}{G^4} > 1$, so $\tilde\gamma_*$ is admissible and monotonicity of $f$ yields
+\begin{equation*}
+B_{1\mathrm{b}} \;\le\; \frac{1}{1-\varepsilon_E}\left[(1+\varepsilon_E)K^{1/4}x + \frac{D}{1-d}\Dlin f\!\left(\frac{\Phi(x)}{G^4}\right)\right] \;\le\; C_+\!\left(x + \Dlin f\!\left(\frac{\Phi(x)}{G^4}\right)\right),
+\end{equation*}
+with $C_+ \equiv (1-\varepsilon_E)^{-1}\max\bigl((1+\varepsilon_E)K^{1/4},\, D/(1-d)\bigr)$; taking the infimum over $x$ gives $B_{1\mathrm{b}} \le C_+ B_\Phi$. 
+
+Conversely, for every admissible $\tilde\gamma_*$ with $\gamma_* = \tilde\gamma_*/(1+\varepsilon_E)$, set $x \equiv \tilde\gamma_*/(1-\varepsilon_E) = \frac{1+\varepsilon_E}{1-\varepsilon_E}\gamma_*$. By the Schott lower bound $\tilde\gamma(t_0) \ge (1-\varepsilon_E)\gamma_0$, we have $x > \gamma_0$; moreover $\Phi(x)/G^4 > \Phi(\gamma_*)/G^4 > \Lambda_{\mathrm{eff}}(\gamma_*) > 1$ (since $(1-\varepsilon_E)\eta_*^2/(A^2 D) < 1$), so $x > \max(\gamma_0,\Phi^{-1}(G^4))$ and $f(\Lambda_{\mathrm{eff}}(\gamma_*)) > f(\Phi(x)/G^4)$. Using $D/[(1-\varepsilon_E)\eta_*] > 1$ then gives
+\begin{equation*}
+\frac{\tilde\gamma_*}{1-\varepsilon_E} + \frac{D}{(1-\varepsilon_E)\eta_*}\Dlin f(\Lambda_{\mathrm{eff}}(\gamma_*)) \;>\; x + \Dlin f\!\left(\frac{\Phi(x)}{G^4}\right) \;\ge\; B_\Phi.
+\end{equation*}
+Taking the infimum over admissible $\tilde\gamma_*$ establishes the two-sided bound $1 \le B_{1\mathrm{b}}/B_\Phi \le C_+ \to 1$ as $\varepsilon_E,\varepsilon_B,d \to 0^+$.
+\end{proof}
+
+\begin{remark}[Static-Uniform Endpoint Bound vs.\ Curvature-Excursion Transfer]
+\label{rem:thm1b_uniform}
+In static spatially uniform fields with $\varepsilon_E < 1$, dropping the non-positive radiative term in~\eqref{eq:schott_exact} yields $\dot{\tilde\gamma} \le \mathbf{C}\cdot\betavec = c^{-1}\mathbf{C}\cdot\dot{\xvec}$ with constant vector $\mathbf{C} \equiv a\Evec - \tau_0^2 a^3[|\Evec|^2\Evec + (\Evec\times\mathbf{b})\times\mathbf{b}]$ satisfying $|\mathbf{C}| \le c\calE_{\mathrm{eff}}$, so direct integration in $\overline{B_R}$ gives the endpoint bound $\tilde\gamma_{\max} \le \tilde\gamma_0 + 2R\calE_{\mathrm{eff}}$, which is strictly tighter than~\eqref{eq:thm1b} whenever $\Evec$ is spatially uniform. The value of~\eqref{eq:thm1b} is structural: its proof never uses path-independence of $\int\Evec\cdot\dd\xvec$, demonstrating how the arc-length curvature-excursion machinery of Theorem~\ref{thm:hillas}(a) transfers non-perturbatively to the full covariant LL equation (cf.\ Open Question~\ref{oq:inhom_ll}).
+\end{remark}
+
+\begin{remark}[Four-Regime Accelerator Scales]
+Combining Theorem~\ref{thm:hillas}(a) with the classical non-radiative Hillas magnetic confinement scale $E_{\mathrm{Hillas}} = |q|cB_0 R = E_{\mathrm{lin}}/(2\beta_{\mathrm{eff}})$~\cite{Hillas1984} and the local synchrotron-balance scale $E_{\mathrm{sync}}$ of Section~\ref{sec:laser_astro} organizes relativistic accelerators into four physical regimes---Linear-Potential, Magnetic-Confinement, Curvature-Radiation, and Synchrotron-Burnoff---benchmarked across canonical sources in Table~\ref{tab:astro}.
+\end{remark}
+
+\section{Proof of Theorem \texorpdfstring{\ref{thm:burnoff}}{2}}
+\label{app:proof2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:burnoff}]
+\textbf{Step 1.} \emph{Part~(1).} Substituting $r_q = \alpha_q\lambda_C$ into~\eqref{eq:Prad} gives $\Prad = \frac{2}{3}\alpha_q\frac{\hbar q^2}{m^2 c^2}\gamma^2\weff^2$, while $\hbar\omega_c = \frac{3}{2}\hbar\frac{|q|}{mc}\gamma^2\weff$. Hence $\weff\beta^2\hbar\omega_c = \frac{9}{4\alpha_q}\frac{mc}{|q|}(\beta^2\Prad)$. Replacing $\beta^2\Prad = qc(\Evec\cdot\betavec) - mc^2\dot\gamma$ from Model~1~\eqref{eq:model1} and using $q/|q|=\sgn(q)$ yields~\eqref{eq:burnoff_id}.
+
+\smallskip\noindent\textbf{Step 2.} \emph{Part~(2).} Assume $\Evec\cdot\Bvec=0$ and $|\Evec|\le\beta_{\mathrm{fl}}c|\Bvec|$. If $|\Evec|=0$, then $|\Evec\cdot\betavec|=0\le\Gamma_{\mathrm{fl}}\beta_{\mathrm{fl}}\weff$. If $|\Evec|>0$, choose orthonormal axes with $\Bvec=(0,0,B)$ ($B>0$) and $\Evec=(0,E,0)$ ($0 < E \le \beta_{\mathrm{fl}}cB < cB$). Then $\Fvec_L = (cB\beta_y,\, E-cB\beta_x,\, 0)$ and $\weff^2 = (E-cB\beta_x)^2 + (c^2B^2-E^2)\beta_y^2$, giving the exact sum-of-squares identity
+\begin{equation}
+\label{eq:mhd_sos}
+E^2\weff^2 - (c^2 B^2 - E^2)(\Evec\cdot\betavec)^2 \;=\; E^2(cB\beta_x - E)^2 \;\ge\; 0.
+\end{equation}
+Taking square roots yields $|\Evec\cdot\betavec| \le \frac{E}{\sqrt{c^2B^2-E^2}}\weff \le \Gamma_{\mathrm{fl}}\beta_{\mathrm{fl}}\weff$. Combining with~\eqref{eq:burnoff_id} and $\sgn(q)\Evec\cdot\betavec\le|\Evec\cdot\betavec|$ proves (a) at $\dot\gamma\ge 0$ and (b) upon integrating over $[t_1,t_2]$ with $\gamma(t_2)\ge\gamma(t_1)$. For~(c), when $\beta_{\mathrm{fl}}\in(0,1)$ and $B>0$, setting $\beta_x=\beta_{\mathrm{fl}}$ and $\sgn(q)\beta_y>0$ gives $\weff = cB|\beta_y|/\Gamma_{\mathrm{fl}}$ and equality in~\eqref{eq:mhd_sos}; under Model~1, $\dot\gamma=0$ uniquely fixes $|\beta_y| = \frac{\beta_{\mathrm{fl}}\Gamma_{\mathrm{fl}}^2}{\varepsilon_B(\gamma^2-1)}$ ($\varepsilon_B=\tau_0|q|B/m$), and $\beta_z = \pm\sqrt{\Gamma_{\mathrm{fl}}^{-2}-\gamma^{-2}-\beta_y^2}$ yields a real subluminal velocity $|\betavec|^2 = 1-\gamma^{-2}<1$ if and only if $(\gamma^2-1)\sqrt{\Gamma_{\mathrm{fl}}^{-2}-\gamma^{-2}} \ge \beta_{\mathrm{fl}}\Gamma_{\mathrm{fl}}^2/\varepsilon_B$, i.e., for every $\gamma\ge\gamma_{\mathrm{eq}}(B,\beta_{\mathrm{fl}})>\Gamma_{\mathrm{fl}}$ (with $\beta^2\to 1$ as $\gamma\to\infty$). At $\beta_{\mathrm{fl}}=0$, $E=0$ yields $\dot\gamma = -\beta^2\Prad/(mc^2)<0$ whenever $\beta>0$ and $\weff>0$, leaving only trivial equality $0=0$.
+
+\smallskip\noindent\textbf{Step 3.} \emph{Part~(3).} Under Model~2~\eqref{eq:model2_cov}, whenever $\frac{\dd\Evec}{\dd t}=\mathbf{0}$ along the trajectory (for arbitrary $\Bvec(\xvec,t)$), $\Fvec_{\mathrm{LL,deriv}}\cdot\betavec = 0$ and $\Fvec_{\mathrm{LL,quad}}\cdot\betavec = \tau_0\frac{q^2}{mc}(\Evec\cdot\Fvec_L - \gamma^2\weff^2)$, so $\tau_0 a^2\gamma^2\weff^2 = a(\Evec\cdot\betavec) + \tau_0 a^2(\Evec\cdot\Fvec_L) - \dot\gamma$. In the orthonormal frame of Step~2, $\Evec\cdot\Fvec_L = E(E-cB\beta_x)$ and hence the exact sum-of-squares identity
+\begin{equation}
+\label{eq:mhd_sos_fl}
+|\Evec|^2\weff^2 - (\Evec\cdot\Fvec_L)^2 \;=\; E^2(c^2B^2 - E^2)\beta_y^2 \;\ge\; 0
+\end{equation}
+implies $|\Evec\cdot\Fvec_L| \le |\Evec|\weff$. Multiplying the energy balance by $\frac{3\hbar mc}{2\tau_0|q|}$ and applying Step~2 proves~(3a). For~(3b), in static uniform ideal-MHD fields ($\frac{\dd\Evec}{\dd t}=\frac{\dd\Bvec}{\dd t}=\mathbf{0}$, $|\Bvec|\le B_0$, $\varepsilon_E<1$), \eqref{eq:schott_exact} simplifies to $\tau_0 a^2(1-\tau_0 a h)\gamma^2\weff^2 = ah[1+\tau_0^2 a^2(c^2B^2-E^2)] - \dot{\tilde\gamma}$; using $1-\tau_0 ah\ge 1-\varepsilon_E>0$, $0\le c^2B^2-E^2\le c^2B_0^2$, and Step~2 proves~(3b).
+
+\smallskip\noindent\textbf{Step 4.} \emph{Part~(4).} When $E_* > 0$, transforming to a Lorentz frame where $\Evec' = (E_*,0,0)$ and $\Bvec'=(B_*,0,0)$ are parallel gives $-f_\mu f^\mu = q^2[E_*^2 + \gamma'^2\beta_\perp'^2(E_*^2+c^2B_*^2)] \ge q^2 E_*^2$, so Lorentz invariance yields $\weff \ge E_*/\gamma$. The three burnoff-escape alternatives are the exact logical contrapositive of Parts~(2a) and~(2b).
+\end{proof}
+
+\section{Proof of Theorem \texorpdfstring{\ref{thm:cooling}}{3}}
+\label{app:proof3}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cooling}]
+\textbf{Step 1.} \emph{Part~(a).} When $\Evec\equiv\mathbf{0}$, $\Fvec_{\mathrm{LL,deriv}} = \tau_0 q\gamma(\betavec\times c\frac{\dd\Bvec}{\dd t})$ is orthogonal to $\betavec$, while $\Fvec_{\mathrm{LL,quad}}\cdot\betavec = -\tau_0\frac{q^2}{mc}\gamma^2|\betavec\times c\Bvec|^2$. Hence $\dot\gamma = -\tau_0(q/m)^2\gamma^2|\betavec\times\Bvec|^2$. Since $|\betavec\times\Bvec|^2 \le (1-\gamma^{-2})B_{\max}^2$ on compact $[0,T]$ ($B_{\max} = \max_{[0,T]}|\Bvec|$), $\frac{\dd}{\dd t}(\gamma-1) \ge -\tau_0(q/m)^2 B_{\max}^2(\gamma+1)(\gamma-1)$; Gr\"onwall's inequality implies $\gamma_0 = 1 \implies \gamma\equiv 1$ and $\gamma_0 > 1 \implies \gamma(t)>1$ on $[0,T]$. Writing $|\betavec\times\Bvec|^2 = \beta^2 B_\perp^2 = \frac{\gamma^2-1}{\gamma^2}B_\perp^2$ yields $\dot\gamma = -\tau_0(q/m)^2(\gamma^2-1)B_\perp^2$, i.e., $\frac{\dd}{\dd t}\arccoth(\gamma) = \tau_0(q/m)^2 B_\perp^2$. Integrating gives~\eqref{eq:thm3a} (generalizing the classical uniform-field $\coth$ cooling formula~\cite{LandauLifshitz1975} to arbitrary $C^1$ static 3D magnetic fields); since $\arccoth(\gamma_0)>0$ and $\coth(x) = 1 + 2/(e^{2x}-1) \le 1 + 1/x$ for $x>0$, the upper envelope follows whenever $\calI_B(t) > 0$ (whereas $\betavec\parallel\Bvec$ gives $\calI_B\equiv 0$ and $\gamma(t)\equiv\gamma_0$; in a uniform transverse field $\calI_B(t)$ is independent of $\gamma_0$, giving $\partial\gamma(t)/\partial\gamma_0 = (\gamma(t)^2-1)/(\gamma_0^2-1) > 0$). 
+
+To verify explicitly that inhomogeneous fields can reverse initial ordering, work in normalized units $c = m = |q| = \tau_0 = 1$ with a smooth planar barrier $\Bvec = b(x)\zhat$ where $0 \le b(x) \le \frac{1}{2}$, $b(x) = 0$ on $x \le 0$, and $b(x) = \frac{1}{2}$ on $x \ge 0.1$, and launch two particles from $x = -90$ along $+\xhat$ with $\gamma_L = 2$ ($\beta_L = \sqrt{3}/2$) and $\gamma_H = 3$ ($\beta_H = 2\sqrt{2}/3$). At $t = 100$, the slower particle is at $x_L(100) = -90 + 50\sqrt{3} < -3.39 < 0$, so $\calI_L(100) = 0$ and $\gamma_L(100) = 2$. The faster particle reaches $x = 0$ at $t_{\mathrm{in}} = 135/\sqrt{2} < 95.5$. In planar motion $\betavec = \beta(\cos\phi,\sin\phi,0)$ with $\Evec\equiv\mathbf{0}$ and $\Bvec = b(x)\zhat$, $\Fvec_{\mathrm{LL,quad}}$ is collinear with $\betavec$, leaving exact heading rate $\dot\phi = -\sgn(q)(b/\gamma + \dot b)$. Suppose for contradiction $\gamma_H(100) \ge 2$; since $\dot\gamma_H \le 0$, $\gamma_H(t) \ge 2$ and $\beta_H(t) \ge \sqrt{3}/2$ on $[t_{\mathrm{in}}, 100]$. On $[t_{\mathrm{in}}, t_{\mathrm{in}}+1.2] \subset [t_{\mathrm{in}}, 100]$, $|\phi(t)| \le \int_{t_{\mathrm{in}}}^t \frac{b}{\gamma}\dd s + b(x_H(t)) \le \frac{1/2}{2}(1.2) + \frac{1}{2} = 0.8\text{ rad}$, so $v_x(t) = \beta_H(t)\cos\phi(t) > \frac{\sqrt{3}}{2}\cos(0.8) > 0.602$. Thus $x_H$ crosses $[0, 0.1]$ in time $< 0.1/0.602 < 0.17$ and remains in $x > 0.1$ ($b = \frac{1}{2}$) for duration $> 1.03$, yielding $\calI_H(100) > 1.03/4 = 0.2575 > \arccoth(2) - \arccoth(3) = \frac{1}{2}\ln\frac{3}{2} \approx 0.2027$, whence~\eqref{eq:thm3a} gives $\gamma_H(100) < 2 = \gamma_L(100)$, a contradiction; hence $\gamma_H(100) < \gamma_L(100)$.
+
+\smallskip\noindent\textbf{Step 2.} \emph{Part~(b).} Under Model~1~\eqref{eq:model1} with $\Evec\equiv\mathbf{0}$, $\dot\gamma = -\tau_0(q/m)^2\beta^2(\gamma^2-1)B_\perp^2$, so the same Gr\"onwall argument ensures $\gamma_0>1 \implies \gamma(t)>1$ on $[0,T]$. Dividing by $v=c\beta>0$ and using $|\wvec|=\frac{\gamma mc^2\beta^2}{|q|}\kappa$ gives $\frac{\dd\gamma}{\dd s} = -\frac{2}{3}r_q\frac{(\gamma^2-1)^{5/2}}{\gamma}\kappa(s)^2$. Because $\frac{\dd}{\dd\gamma}\bigl(\frac{1}{3(\gamma^2-1)^{3/2}}\bigr) = -\frac{\gamma}{(\gamma^2-1)^{5/2}}$, integrating over $[0,L]$ and applying Lemma~\ref{lem:ball_curv} for $L>2R$ yields
+\begin{equation*}
+\frac{1}{3(\gamma(L)^2-1)^{3/2}} - \frac{1}{3(\gamma_0^2-1)^{3/2}} \;=\; \frac{2}{3}r_q\int_0^L\kappa(s)^2\dd s \;\ge\; \frac{2}{3}r_q\frac{(L-2R)^2}{LR^2}.
+\end{equation*}
+Solving for $\gamma(L)$ and dropping the positive term $(\gamma_0^2-1)^{-3/2}$ proves~\eqref{eq:thm3b}.
+
+\smallskip\noindent\textbf{Step 3.} \emph{Part~(c).} Note first that $L_{\mathrm{dwell}} > 2R$ since the quadratic $Q(L) \equiv (\Lambda-1)L^2 - (d+4\Lambda R)L + 4\Lambda R^2$ satisfies $Q(2R) = -2Rd - 4R^2 < 0$, so $L \le 2R$ satisfies~\eqref{eq:thm3c} automatically. For $L > 2R$, integrating~\eqref{eq:dg_ds_m1} with $\Phihat(\gamma(s)) \ge \Lambda\gcurv^4$ over $[0,L]$ and applying~\eqref{eq:lem0_base} gives $\gamma_* - \gamma_{\mathrm{in}} \le \gamma(L) - \gamma(0) \le \calE L - \Lambda\calE\frac{(L-2R)^2}{L}$. Multiplying by $L/\calE > 0$ yields $Q(L) \le 0$. Its discriminant is $(d+4\Lambda R)^2 - 16\Lambda(\Lambda-1)R^2 = d^2 + 8\Lambda Rd + 16\Lambda R^2 > 0$, so $L$ cannot exceed the larger root $L_{\mathrm{dwell}}$.
+\end{proof}
+
+\section{Proof of Theorem \texorpdfstring{\ref{thm:phase_lc}}{4}}
+\label{app:proof4}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase_lc}]
+\textbf{Step 1.} \emph{Part~(a) --- exact Maxwell cancellation.} Clearly $\nabla_{\xvec}\cdot(\pvec/(\gamma m)) = 0$ and $\nabla_{\pvec}\cdot(q\Fvec_L) = 0$. By rotational invariance, evaluate $\nabla_{\pvec}\cdot\Fvec_{\mathrm{LL,deriv}}$ and $\nabla_{\pvec}\cdot\Fvec_{\mathrm{LL,quad}}$ at $\pvec = (mcu,0,0)$ ($u\ge 0$). Using $\frac{\partial\gamma}{\partial p_i} = \frac{\beta_i}{mc}$ and $\frac{\partial\beta_j}{\partial p_i} = \frac{\delta_{ij}-\beta_i\beta_j}{\gamma mc}$, direct differentiation of~\eqref{eq:FLL_deriv}--\eqref{eq:FLL_quad} gives
+\begin{align*}
+\nabla_{\pvec}\cdot\Fvec_{\mathrm{LL,deriv}} &= \frac{\tau_0 q}{m}\left[\nabla\cdot\Evec + \frac{\betavec}{c}\cdot(\partial_t\Evec - c^2\nabla\times\Bvec)\right] = \frac{\tau_0 q}{\varepsilon_0 m}\left(\rho_{\mathrm{ext}} - \frac{\vvec\cdot\Jvec_{\mathrm{ext}}}{c^2}\right),\\
+\nabla_{\pvec}\cdot\Fvec_{\mathrm{LL,quad}} &= -\frac{4\Prad}{\gamma mc^2} - \frac{2\tau_0 q^2}{m^2 c^2}\frac{c^2|\Bvec|^2 - |\Evec|^2}{\gamma},
+\end{align*}
+where the last equality on the first line uses Gauss's and Amp\`ere--Maxwell's equations~\cite{Jackson1999} (recovering the finite-$\gamma$ Maxwell divergence identity of Tamburini et al.~\cite[Eqs.~(6), (9)]{Tamburini2011}; note that $\nabla\cdot\Bvec=0$ and Faraday's law do not even enter, as every spatial derivative $\partial_i E_j, \partial_i B_j$ combines exclusively into $\nabla\cdot\Evec$ and $\partial_t\Evec - c^2\nabla\times\Bvec$). This proves~\eqref{eq:div6d}.
+
+\smallskip\noindent\textbf{Step 2.} \emph{Part~(a)(i)--(iii).} Expanding $\weff^2 = \gamma^{-2}E_\parallel^2 + E_\perp^2 + \beta^2 c^2 B_\perp^2 - 2\beta(\Evec\times c\Bvec)\cdot\bhat$ gives the bracketed form in Theorem~\ref{thm:phase_lc}(a). By Cauchy--Schwarz, $2|(\Evec\times c\Bvec)\cdot\bhat| \le E_\perp^2 + c^2 B_\perp^2$, and the identity $(2\gamma^2-1)^2 - 4\gamma^2(\gamma^2-1) = 1$ gives $(2\gamma^2-1) - 2\gamma\sqrt{\gamma^2-1} = (2\gamma^2-1+2\gamma\sqrt{\gamma^2-1})^{-1} > 0$, proving~\eqref{eq:div6d_vac}. For~(ii), $(\Evec,\Bvec)\in C^2$ ensures $\Vvec_{\mathrm{LL}}\in C^1$, justifying Liouville's formula $\frac{\dd}{\dd t}\ln J_{6\mathrm{D}} = \divsix\Vvec_{\mathrm{LL}}$~\cite{Arnold1992}; in vacuum magnetic fields ($\Evec\equiv\mathbf{0}$, $\nabla\times\Bvec=\mathbf{0}$, so $\rho_{\mathrm{ext}}=0$ and $\Jvec_{\mathrm{ext}}=\mathbf{0}$), Theorem~\ref{thm:cooling}(a) gives $-4\Prad/(\gamma mc^2) = 4\frac{\dd\ln\gamma}{\dd t}$ (valid also at $\gamma=1$, where $\dot\gamma=0$ and $\Prad=0$), integrating directly to~\eqref{eq:J6d}. For~(iii), $\rho_{\mathrm{ext}} - \vvec\cdot(\rho_{\mathrm{ext}}\vvec_s)/c^2 = \rho_{\mathrm{ext}}(1 - \vvec\cdot\vvec_s/c^2)$ shares the sign of $\rho_{\mathrm{ext}}$ since $|\vvec|<c$ and $|\vvec_s|\le c$.
+
+\smallskip\noindent\textbf{Step 3.} \emph{Part~(b) --- 3D light-cone law.} Subtracting $\dot{u}_z$ from $\dot\gamma$ in Model~2~\eqref{eq:model2_cov}: (i)~the Lorentz part is $\frac{q}{mc\gamma}(-E_z p_- + 2\Avec_-\cdot\uvec_\perp)$; (ii)~the derivative part is
+\begin{equation*}
+(\dot{p}_-)_{\mathrm{deriv}} = \tau_0\frac{q}{mc}\gamma\left[\frac{\dd\Evec}{\dd t}\cdot\betavec - \frac{\dd E_z}{\dd t} - \left(\betavec\times c\frac{\dd\Bvec}{\dd t}\right)_z\right] = \tau_0\frac{q}{mc}\left(-p_-\frac{\dd E_z}{\dd t} + 2\uvec_\perp\cdot\frac{\dd\Avec_-}{\dd t}\right),
+\end{equation*}
+canceling $\frac{\dd\Avec_+}{\dd t}$ and $\frac{\dd B_z}{\dd t}$ identically; (iii)~when $\Avec_-\equiv\mathbf{0}$, substituting $\Evec_\perp = \Avec_+$, $c\Bvec_\perp = \zhat\times\Avec_+$, and $p_+ \equiv \gamma+u_z = (1+|\uvec_\perp|^2)/p_-$ into $\Fvec_{\mathrm{LL,quad}}$ cancels the $+E_z^2$ terms identically and leaves
+\begin{equation*}
+(\dot{p}_-)_{\mathrm{quad}} = -\tau_0\left(\frac{q}{mc}\right)^2\frac{p_-}{\gamma}\left|p_-\Avec_+ + E_z\uvec_\perp + c B_z(\uvec_\perp\times\zhat)\right|^2.
+\end{equation*}
+Multiplying $\dot{p}_- + \tau_0\frac{q}{mc}p_-\frac{\dd E_z}{\dd t}$ by $e^{\tau_0\frac{q}{mc}E_z}$ and dividing by $\frac{\dd\xi}{\dd t} = c p_-/\gamma > 0$ yields~\eqref{eq:lc_fwd} (and equivalently $\frac{\dd}{\dd\xi}(1/p_-)$); setting $E_z\equiv 0$ and integrating over $[\xi_0,\xi_1]$ proves~\eqref{eq:lc_dipiazza}.
+\end{proof}
+
+\section{Proof of Theorem \texorpdfstring{\ref{thm:qed}}{5}}
+\label{app:proof5}
+
+\begin{proof}[Proof of Theorem~\ref{thm:qed}]
+\textbf{Step 1.} \emph{Equivalence of representations and $g(0)=1$.} Let $a = \frac{3}{2}\chi$, $\operatorname{tail}(y) \equiv \int_y^\infty K_{5/3}(x)\dd x$, and $H(y) = \int_0^y \frac{s}{(1+as)^3}\dd s = \frac{2y^2}{(2+3\chi y)^2}$. Since $H(y)\operatorname{tail}(y) = O(y^{4/3})$ as $y\to 0^+$ and decays exponentially as $y\to\infty$, integration by parts on $\int_0^\infty H'(y)\operatorname{tail}(y)\dd y$ equates the two forms in~\eqref{eq:gaunt}. At $\chi=0$, $g(0) = \frac{9\sqrt{3}}{16\pi}\int_0^\infty y^2 K_{5/3}(y)\dd y = 1$ (DLMF~10.43.19~\cite{DLMF}).
+
+\smallskip\noindent\textbf{Step 2.} \emph{Strict decrease $g'(\chi) < 0$.} By DLMF~10.29.1--2~\cite{DLMF}, $K_{5/3}(x) + K_{1/3}(x) = -2K'_{2/3}(x)$ and $K_{5/3}(x) - K_{1/3}(x) = \frac{4}{3x}K_{2/3}(x) > 0$; adding gives $K_{5/3}(x) = -K'_{2/3}(x) + \frac{2}{3x}K_{2/3}(x) > -K'_{2/3}(x)$ for all $x>0$, hence $\operatorname{tail}(y) > K_{2/3}(y)$ for every $y>0$. Setting $u = \frac{3}{2}\chi y > 0$,
+\begin{align*}
+\frac{\partial}{\partial u}\!\left[\frac{\operatorname{tail}(y)}{(1+u)^3} + \frac{u^2 K_{2/3}(y)}{(1+u)^4}\right]
+&= \frac{-3(1+u)\operatorname{tail}(y) + (2u - 2u^2)K_{2/3}(y)}{(1+u)^5} \\
+&< -\frac{(3+u+2u^2)K_{2/3}(y)}{(1+u)^5} < 0.
+\end{align*}
+On any compact $[\chi_1,\chi_2]\subset(0,\infty)$, the $\chi$-derivative of the integrand is dominated by $C y^2(\operatorname{tail}(y)+K_{2/3}(y)) \in L^1(0,\infty)$ ($O(y^{4/3})$ at $0^+$ and exponentially decaying at $\infty$). Differentiating under the integral sign~\cite{Rudin1987} yields $g'(\chi) < 0$ for all $\chi>0$.
+
+\smallskip\noindent\textbf{Step 3.} \emph{Strict increase of $\psi(\chi)$ and exact Beta-integral evaluation of $c_Q$.} Substituting $t = 3\chi y$ ($y = t/(3\chi)$) into the first integral of~\eqref{eq:gaunt} gives
+\begin{equation*}
+\psi(\chi) = \chi^{4/3}g(\chi) = \frac{9\sqrt{3}}{8\pi\cdot 3^{4/3}}\int_0^\infty\!\left[\frac{2 t^{1/3}}{(2+t)^2}\bigl(y^{5/3}K_{5/3}(y)\bigr) + \frac{4 t^{7/3}}{(2+t)^4}\bigl(y^{2/3}K_{2/3}(y)\bigr)\right]\dd t.
+\end{equation*}
+Because $\frac{\dd}{\dd y}(y^\nu K_\nu(y)) = -y^\nu K_{\nu-1}(y) < 0$ (DLMF~10.29.4), both $y^{5/3}K_{5/3}(y)$ and $y^{2/3}K_{2/3}(y)$ strictly increase with $\chi$ for each $t>0$ toward $2^{\nu-1}\Gamma(\nu)$ (DLMF~10.30.2~\cite{DLMF}). By the Monotone Convergence Theorem~\cite{Rudin1987}, $\psi(\chi)$ strictly increases to
+\begin{align*}
+c_Q &= \frac{9\sqrt{3}}{8\pi\cdot 3^{4/3}}\!\left[2\cdot 2^{2/3}\Gamma\!\left(\tfrac{5}{3}\right)\cdot 2^{-2/3}B\!\left(\tfrac{4}{3},\tfrac{2}{3}\right) \right. \\
+&\qquad\qquad\qquad \left. {}+ 4\cdot 2^{-1/3}\Gamma\!\left(\tfrac{2}{3}\right)\cdot 2^{-2/3}B\!\left(\tfrac{10}{3},\tfrac{2}{3}\right)\right],
+\end{align*}
+using $\int_0^\infty t^{a-1}(2+t)^{-b}\dd t = 2^{a-b}B(a,b-a)$. With $\Gamma(\frac{5}{3}) = \frac{2}{3}\Gamma(\frac{2}{3})$, $B(\frac{4}{3},\frac{2}{3}) = \frac{2\pi}{3\sqrt{3}}$, and $B(\frac{10}{3},\frac{2}{3}) = \frac{14}{27}\frac{2\pi}{3\sqrt{3}}$, the bracket simplifies to $\Gamma(\frac{2}{3})\frac{2\pi}{3\sqrt{3}}(\frac{4}{3} + \frac{28}{27}) = \frac{64}{27}\Gamma(\frac{2}{3})\frac{2\pi}{3\sqrt{3}}$, giving~\eqref{eq:cQ}.
+
+\smallskip\noindent\textbf{Step 4.} \emph{Part~(b)(i)--(ii).} Using $|\wvec| = \frac{\gamma mc^2\beta^2}{|q|}\kappa$ and $\ES = \frac{m^2c^3}{|q|\hbar}$, the transverse quantum parameter is $\chi_{\mathrm{curv}} = \frac{\gamma|\wvec|}{\ES} = \lambda_C\gamma^2\beta^2\kappa$, so
+\begin{equation*}
+\frac{\beta^2 P_{\mathrm{rad},\perp}^{\mathrm{QED}}}{c\beta} = \frac{2}{3}r_q mc^2\gamma^4\beta^5\kappa^2 g(\chi) = \frac{2}{3}\alpha_q mc^2\lambda_C^{-1/3}\gamma^{4/3}\beta^{7/3}\kappa^{2/3}\psi(\chi_{\mathrm{curv}})\frac{g(\chi)}{g(\chi_{\mathrm{curv}})}.
+\end{equation*}
+
+
+For~(i), set $\kappa = 1/R$, $a \equiv E_0/\ES > 0$, $r \equiv \lambda_C/R > 0$, and $h(z) \equiv z^2 g(z) = z^{2/3}\psi(z)$. Along a circular orbit with favorable tangential drive $\sgn(q)\Evec\cdot\that = E_0$ ($\Evec_\perp=\mathbf{0}$), exact invariant acceleration gives $\chi(\gamma)^2 = \gamma^2(\gamma^{-2}E_0^2 + |\wvec|^2)/\ES^2 = a^2 + r^2(\gamma^2-1)^2$, and substituting $\tau_0 = \frac{2}{3}\alpha_q\hbar/(mc^2)$ and $\Prad = \tau_0\frac{q^2}{m}\ES^2\chi^2$ into Model~3~\eqref{eq:model3} yields $\dot\gamma = \frac{|q|\ES}{mc}\beta(\gamma)[a - \mathcal{R}(\gamma)]$ with $\mathcal{R}(\gamma) \equiv \frac{2}{3}\alpha_q\beta(\gamma)h(\chi(\gamma))$. Because $\beta(\gamma) = \sqrt{1-\gamma^{-2}}$, $\chi(\gamma)$, and $h$ (by Part~(a)) are continuous and strictly increasing on $(1,\infty)$ with $\lim_{\gamma\to 1^+}\mathcal{R}(\gamma) = 0$ and $\lim_{\gamma\to\infty}\mathcal{R}(\gamma) = +\infty$, the Intermediate Value Theorem~\cite{Rudin1976} guarantees a unique finite equilibrium $\gamma_{\mathrm{eq}} \in (1,\infty)$ solving $\mathcal{R}(\gamma_{\mathrm{eq}}) = a$ for all $a,r,\alpha_q > 0$. Since $a = \frac{2\alpha_q}{3}r^2\gcurv^4$, for any fixed $k > 0$ we have $\chi(k\gcurv) = r\gcurv^2\sqrt{(\frac{2\alpha_q}{3}r\gcurv^2)^2 + (k^2 - \gcurv^{-2})^2}$ and $\mathcal{R}(k\gcurv)/a = \beta(k\gcurv)[(\frac{2\alpha_q}{3}r\gcurv^2)^2 + (k^2 - \gcurv^{-2})^2]g(\chi(k\gcurv))$. In the relativistic classical regime $\gcurv \gg 1$ and $\max(1,\frac{2\alpha_q}{3})r\gcurv^2 \ll 1$, $\beta(k\gcurv)\to 1$, $\chi(k\gcurv)\to 0^+$ (so $g(\chi(k\gcurv))\to 1$), and $\mathcal{R}(k\gcurv)/a \to k^4$; evaluating at $k = 1\pm\epsilon$ ($\epsilon\in(0,1)$) and invoking strict monotonicity of $\mathcal{R}$ yields $(1-\epsilon)\gcurv < \gamma_{\mathrm{eq}} < (1+\epsilon)\gcurv$, proving $\gamma_{\mathrm{eq}}/\gcurv \to 1$. (By contrast, at fixed $r$ and $\alpha_q$, taking $a\to 0^+$ forces $z\equiv\gamma_{\mathrm{eq}}^2-1\to 0^+$, $g(\chi)\to 1$, and $\frac{2\alpha_q}{3}\sqrt{z/(1+z)}\,a^2 = o(a)$, giving $a \sim \frac{2\alpha_q}{3}r^2 z^{5/2}$ and hence $\gamma_{\mathrm{eq}} - 1 \sim \frac{1}{2}\gcurv^{8/5} \propto E_0^{2/5}$.) 
+
+Writing $\gamma_* \equiv \gamma_{\mathrm{curv,QED}}^{\mathrm{circ}} = (3a/[2c_Q\alpha_q r^{2/3}])^{3/4}$ (so $\frac{2c_Q\alpha_q}{3a}r^{2/3}\gamma_*^{4/3} = 1$), for any fixed $k > 0$ the strong-field QED regime $\gamma_* \gg 1$ and $r\gamma_*^2 \gg \max(1,a)$ sends $\beta(k\gamma_*)\to 1$, $\chi(k\gamma_*)/(rk^2\gamma_*^2)\to 1$, $\psi(\chi(k\gamma_*))\to c_Q$, and hence $\mathcal{R}(k\gamma_*)/a \to k^{4/3}$. Evaluating at $k = 1\pm\epsilon$ ($\epsilon\in(0,1)$) and invoking strict monotonicity of $\mathcal{R}$ yields $(1-\epsilon)\gamma_* < \gamma_{\mathrm{eq}} < (1+\epsilon)\gamma_*$, proving $\gamma_{\mathrm{eq}}/\gamma_{\mathrm{curv,QED}}^{\mathrm{circ}} \to 1$ (note that in a rotating field with $R \simeq c/\omega$, the same $E_0^{3/4}R^{1/2}$ exponent and electron coefficient $\simeq 84.3$ appear in~\cite[after Eq.~(78)]{Gonoskov2022}, while the present proof establishes the exact prescribed-radius equilibrium equation, uniqueness, and controlled asymptotic convergence in both the relativistic classical and strong-field QED regimes). 
+
+For~(ii), along a pure-magnetic corner ($\Evec\equiv\mathbf{0}$, $\chi=\chi_{\mathrm{curv}}$, $\gamma(s)\le\Gamma$, $\beta\le 1$, $\psi<c_Q$), integrating $-\frac{\dd\gamma}{\dd s} < \frac{2c_Q}{3}\alpha_q\lambda_C^{-1/3}\Gamma^{4/3}\delta^{-2/3}$ over arc length $\Delta s = \theta\delta$ yields~\eqref{eq:corner_qed}.
+
+\smallskip\noindent\textbf{Step 5.} \emph{Part~(b)(iii)--(iv).} For~(iii), $|\Evec|\le E_0$ and $|\Bvec|\le B_0$ give $\weff\le|\Fvec_L|\le E_0+cB_0$, so $\chi\le a_B\gamma$ and $g(\chi)\ge g(a_B\gamma)$, yielding $\frac{\dd\gamma}{\dd s} \le \calE - \frac{2}{3}r_q\Phihat_{\mathrm{QED}}(\gamma)\kappa^2$. Writing $\Phihat_{\mathrm{QED}}(\gamma) = a_B^{-4/3}\gamma^{8/3}(1-\gamma^{-2})^{5/2}\psi(a_B\gamma)$ exhibits a strictly increasing bijection $[1,\infty)\to[0,\infty)$; repeating Steps~2--6 of Theorem~\ref{thm:hillas}(a) proves~(iii). For~(iv), Part~(a) implies $h(z)\equiv z^2 g(z) = z^{2/3}\psi(z)$ is strictly increasing on $[0,\infty)$. Since $\chi\ge\chi_{\mathrm{curv}}$ and $g$ is strictly decreasing, $\gamma^2\weff^2 g(\chi) = \ES^2 h(\chi) \ge \ES^2 h(\chi_{\mathrm{curv}}) = \gamma^2|\wvec|^2 g(\chi_{\mathrm{curv}}) \ge \gamma^2|\wvec|^2 g(\lambda_C\gamma^2\beta^2\kappa_{\max})$ whenever $\kappa(s)\le\kappa_{\max}$ (with no gap as $\kappa\to 0$ or $E_\parallel\neq 0$). Thus $\frac{\dd\gamma}{\dd s}\le\calE - \frac{2}{3}r_q\Phihat_\kappa(\gamma)\kappa^2$, where $\Phihat_\kappa(\gamma) = (\lambda_C\kappa_{\max})^{-4/3}\gamma^{4/3}(1-\gamma^{-2})^{7/6}\psi(\lambda_C\gamma^2\beta^2\kappa_{\max})$ is again a strictly increasing bijection $[1,\infty)\to[0,\infty)$, completing~(iv).
+\end{proof}
+
+
+\section{Details of the numerical experiments}
+\label{app:numerics}
+
+This appendix describes the experiments that Section~\ref{sec:gpu_suite} summarizes. ``Exp'' stands for a numerical experiment. Theorem~\ref{thm:burnoff}(4) is illustrated by the reconnection layers of Exp~2; the inequality $\weff\ge E_*/\gamma$ in it was not tested separately.
+
+We integrated $57{,}808$ three-dimensional trajectories ($49{,}300$ on a single GPU in PyTorch and $8{,}508$ on CPU in NumPy/SciPy) plus $27$ exact-Bessel QED sharp-corner ODEs in double-precision (IEEE~754 \texttt{float64}) arithmetic across Model~1, full covariant Landau--Lifshitz (Model~2), and Ritus--Erber QED-Gaunt dynamics (Model~3). Both charge signs $q = \pm|q|$ were tested across Exps~1a, 1b, 2~(MHD), 4a, 5~(bounded-$B$), and Exp~6, while three suites used a single sign: Exp~2 Harris controls ($q=+1$), Exp~3 pure-magnetic cooling ($q=+1$; Eqs.~\eqref{eq:thm3a}--\eqref{eq:thm3b} depend on $q^2$), and Exp~4b electron--laser collisions ($q=-1$). Table~\ref{tab:gpu_summary} separates the orbits that satisfy the hypotheses of a theorem from control runs and from checks of identities. No orbit of the first group violates its bound. In the large Model~1 and Model~3 ball ensembles (Exps~1 and~5), trajectory maxima are sampled over accepted interior steps inside $\overline{B_R}$; dedicated same-method split-integrator step-refinement suites ($\Delta t, \Delta t/2, \Delta t/4, \Delta t/10$) check the bounds at all four step sizes. Item~5 below reports the spread of the ensemble maxima in the runs in which all four step sizes under-resolve the largest gyration frequencies.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the numerical experiments in double precision for Theorems~\ref{thm:hillas}--\ref{thm:qed} ($57{,}808$ 3D trajectories plus $27$ exact-Bessel corner ODEs: $49{,}300$ GPU and $8{,}508$ CPU; Exp~6 counts $900$ unique initial trajectories---$4\times 200$ plus $2\times 50$ step-refinement ensembles integrated across four step sizes---and Exp~5's $31$ 1D circular equilibria are excluded from the 3D trajectory count; control runs and checks of identities are marked `---'; no orbit that satisfies the hypotheses of a theorem violates its bound; charge signs $q=\pm|q|$ in Exps~1a, 1b, 2~(MHD), 4a, 5, and~6, $q=+1$ in Exp~2~(ctrl.) and Exp~3, and $q=-1$ in Exp~4b; dimensionless simulation units $m=c=|q|=R=1$; tolerances for counting a violation: $10^{-6}$ in Exp~1a and for the geometric ceiling in Exp~3~(M1), $10^{-8}$ in Exp~1b, $10^{-7}$ instantaneous / $10^{-3}$ weighted interval in Exp~2~(MHD), $10^{-8}$ instantaneous / $10^{-3}$ weighted interval in Exp~6, Thm~\ref{thm:burnoff}(3), $10^{-12}$ on the Exp~3~(LL) upper-envelope bound $\gamma\le\coth(\calI_B)$ [exact cooling identity residual verified against $<5\times 10^{-8}$, observed max $2.864\times 10^{-8}$], $10^{-5}$ in Exp~5 bounded-$B$, $10^{-9}$ in exact-Bessel corners, $10^{-6}$ in Exp~6, Thms~\ref{thm:cooling}(c) and~\ref{thm:qed}(b)(iv), and $0$ strict exceedance in step refinement; all printed error and ratio upper bounds are rounded up, while Harris escape maxima $5.51, 8.09$ are ordinary two-decimal roundings of $5.513$ and $8.092$).}
+\label{tab:gpu_summary}
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Suite & Theorem / Model (Backend) & Traj. & Viol. & Key Quantitative Metric \\
+\midrule
+Exp~1a (M1) & Thm~\ref{thm:hillas}(a) Model~1 (GPU) & $22{,}500$ & $0$ & Max.\ $0.907$; separately circle $0.981$, diam.\ $0.960$ \\
+Exp~1a (diag.) & Time-var.\ Full-LL diag.\ (CPU) & $4{,}500$ & --- & $0/4{,}500$ exceed M1 ceil.\ (control) \\
+Exp~1b & Thm~\ref{thm:hillas}(b) Uniform Full-LL (CPU) & $1{,}000$ & $0$ & Exact Eq.~\eqref{eq:thm1b}: $\max\tilde\gamma/\tilde\gamma_{\mathrm{ceil}} \le 0.600$ \\
+Exp~2 (MHD) & Thm~\ref{thm:burnoff}(1--2) ideal-MHD (GPU) & $10{,}000$ & $0$ & Sat.\ $97.7$--$99.6\%$; $2{,}113$ int.\ ($0$ viol.) \\
+Exp~2 (ctrl.) & Thm~\ref{thm:burnoff}(4) Harris ctrl.\ (CPU) & $2{,}000$ & --- & Non-ideal escape up to $5.51\,\Eburn$ ($\dot\gamma\ge 0$) \\
+Exp~3 (LL) & Thm~\ref{thm:cooling}(a) Full-LL traps (GPU) & $3{,}600$ & $0$ & Cool.\ err.\ $\le 2.87\!\times\!10^{-8}$ ($20$ geo.\ diag.) \\
+Exp~3 (M1) & Thm~\ref{thm:cooling}(b) M1 ball traps (GPU) & $1{,}200$ & $0$ & Geo.\ ceiling Eq.~\eqref{eq:thm3b}: $\max\gamma/\gamma_{\mathrm{geo}}\le 0.539$ \\
+Exp~4a & Thm~\ref{thm:phase_lc}(a) 6D Full-LL var.\ (CPU) & $60$ & --- & Trace $\le 1.31\!\times\!10^{-15}$; $J_{6\mathrm{D}}$ err.\ $\le 2.06\!\times\!10^{-8}$ \\
+Exp~4b & Thm~\ref{thm:phase_lc}(b) 3D Full-LL laser (CPU) & $48$ & --- & $\tilde{p}_-$ err.\ $\le 4.45\!\times\!10^{-10}$; $B_z\neq 0$ ($24$ runs) \\
+Exp~5 & Thm~\ref{thm:qed}(b)(i--iii) QED-$B$ + crn. & $12{,}000$ & $0$ & $E_0^{3/4}$ $1.00037$; $\delta^{1/3}\le 0.982$ ($27$ ODEs) \\
+Exp~6 & Thms~\ref{thm:burnoff}(3), \ref{thm:cooling}(c), \ref{thm:qed}(b)(iv) + $\Delta t$ & $900$ & $0$ & Max ratios $\le 0.986, 0.400, 0.344$; $\Delta t$ $0$ viol. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{3D Radiative Hillas--Curvature Law (Exps~1a--1b, Figure~\ref{fig:hillas}(a)).} In Exp~1a (dimensionless units $m=c=|q|=R=1$), across $9$ logarithmically spaced regime ratios $\eta = \Dlin/\gcurv \in [10^{-2}, 10^2]$, $22{,}500$ GPU-integrated Model~1 trajectories spanning random 3D fields and adversarial $E_\parallel$ drives (which align with the particle's velocity, admissible because Theorem~\ref{thm:hillas}(a) requires only $|\Evec|\le E_0$ along the trajectory, across six decades of $|\Bvec|$) plus a smooth $C^\infty$ ($\tanh$-blended, $|\Evec|\le E_0$, $B\le 5\times 10^4$) betatron stress channel obey Theorem~\ref{thm:hillas}(a) with $0$ violations (tolerance $10^{-6}$, max ratio $\le 0.907$); an additional $4{,}500$ CPU-integrated full covariant LL trajectories in time-varying cosine fields also remain below the Model~1 ceiling, although the theorem does not cover them. The boundary circle attains $0.9807$ of the ceiling at $\eta=10^{-2}$, the straight diameter (started at $\gamma_0=2$ in the integration and at $\gamma_0=1$ in the analytic proof) attains $0.9598$ at $\eta=10^2$, and the numerical finite-loss circle-plus-chord calculation (combining the exact circular equilibrium root with an unsmoothed straight-chord RK4 integration; distinct from the smoothed $C^\infty$ analytical witness proved in Theorem~\ref{thm:hillas}(a)) stays within a factor $\le 1.6676$ across the sampled $\eta$ (and the smooth $C^\infty$ analytical witness is rigorously $< 1.668$ for all $\eta>0$ in the $\varepsilon_E\to 0^+$ limit proved above). In Exp~1b, $1{,}000$ CPU-integrated 3D full-LL trajectories in static uniform fields ($\varepsilon_E\in[10^{-6},0.1]$, $\varepsilon_B\in[10^{-4},0.5]$, $q=\pm|q|$, linear exit interpolation on $|\xvec|=R$) are tested directly against Theorem~\ref{thm:hillas}(b)'s exact Schott ceiling~\eqref{eq:thm1b} (computing $\kappa_D,\eta_*,\Lambda_{\mathrm{eff}}$): $0/1{,}000$ violations (tolerance $10^{-8}$, $\max\tilde\gamma/\tilde\gamma_{\mathrm{ceil,1b}} \le 0.600$).
+\item \emph{3D Synchrotron Burnoff and Escape Alternatives (Exps~2 and~6, Figure~\ref{fig:burnoff}(a)).} Across $10{,}000$ GPU-integrated 3D ideal-MHD trajectories ($10$ groups of $1{,}000$ across $\beta_{\mathrm{fl}}\in[0.05,0.95]$, with $200$ trajectories per group initialized near the theoretical instantaneous equality state), zero instantaneous ($\dot\gamma\ge 0$) violations occur and zero complete-interval net-gain violations occur across the $2{,}113$ qualifying trajectories ($\gamma(T)\ge\gamma(0)$, $1{,}000$ left-endpoint samples at $\Delta t=0.005$, $10^{-3}$ numerical tolerance), while the $10$ group maxima saturate $\Eburn\Gamma_{\mathrm{fl}}\beta_{\mathrm{fl}}$ to $97.70\%$--$99.58\%$. By contrast, in $2{,}000$ CPU-integrated non-ideal 3D Harris reconnection current-sheet trajectories ($\Evec\cdot\Bvec\neq 0$ or $|\Evec|>c|\Bvec|$), some trajectories cleanly escape $\Eburn$ up to $5.51\,\Eburn$ under the matched $\dot\gamma\ge 0$ criterion (and up to $8.09\,\Eburn$ over unrestricted times including cooling phases). Separately (Exp~6), $200$ full-LL trajectories under Theorem~\ref{thm:burnoff}(3a) ($\frac{\dd\Evec}{\dd t}=\mathbf{0}$, varying $\Bvec(\xvec,t)$: $10{,}095$ instantaneous $\dot\gamma\ge 0$ events, max ratio $\le 0.892$, tol.\ $10^{-8}$; plus $27$ qualifying net-gaining intervals $\gamma(T)\ge\gamma(0)$, max $\weff$-weighted ratio $\le 0.692$, tol.\ $10^{-3}$) and $200$ under Theorem~\ref{thm:burnoff}(3b) (static uniform ideal-MHD: $20{,}828$ instantaneous $\dot{\tilde\gamma}\ge 0$ events, max ratio $\le 0.986$, tol.\ $10^{-8}$; plus $25$ qualifying net-gaining intervals $\tilde\gamma(T)\ge\tilde\gamma(0)$, max $\weff$-weighted ratio $\le 0.635$, tol.\ $10^{-3}$) record $0$ violations.
+\item \emph{3D Cooling Ceilings, Initial-Energy-Independent Envelopes, and Driven Dwell (Exps~3 and~6, Figure~\ref{fig:cooling_lc}(a)).} Across $3{,}600$ GPU-integrated full-LL trajectories ($q=+1$) in 3D magnetic dipoles, mirrors, and random multipoles ($\gamma_0\in[10,10^6]$), pure-magnetic cooling~\eqref{eq:thm3a} matches numerical integration to relative error $\le 2.87\times 10^{-8}$ ($0$ upper-envelope violations; $20$ of those full-LL runs with $L>2R$ also stay beneath~\eqref{eq:thm3b}, which the theorem does not claim). Separately, $1{,}200$ GPU-integrated Model~1 ball-boundary trajectories directly test Theorem~\ref{thm:cooling}(b)'s $\Bvec$-independent closed-form geometric cooling ceiling~\eqref{eq:thm3b} with $0/1{,}200$ violations (reaching $\le 0.539$ of the tight ceiling). In Exp~6, $200$ driven-cooling Model~1 trajectories satisfy Theorem~\ref{thm:cooling}(c)'s dwell-length ceiling $L\le L_{\mathrm{dwell}}$ with $0$ violations ($\max L/L_{\mathrm{dwell}} \le 0.400$; a check of the bound and not of its sharpness).
+\item \emph{6D Full-LL Phase-Space Contraction and 3D Focused Laser (Exps~4a--4b, Figure~\ref{fig:cooling_lc}(b)).} Integrating the $6\times 6$ variational tangent matrix on CPU along $60$ full-LL trajectories in an analytical 3D vacuum cavity ($\mathrm{TE}_{111}+\mathrm{TM}_{111}$, Maxwell residual $\le 1.78\times 10^{-15}$), a 3D vacuum magnetic dipole, and an ion-channel plasma confirms~\eqref{eq:div6d} to absolute trace error $\le 1.31\times 10^{-15}$, Liouville Jacobian $\det M$ to relative error $\le 1.08\times 10^{-8}$, the dipole volume law~\eqref{eq:J6d} to relative error $\le 2.06\times 10^{-8}$, and strictly negative vacuum contraction ($\divsix\Vvec_{\mathrm{LL}} \le -2.87\times 10^{-6} < 0$) across all $5{,}161$ sampled vacuum steps with $|\Evec|>c|\Bvec|$. In $48$ CPU-integrated full-LL 3D paraxial Gaussian laser--electron collisions ($w_0/\lambda_0\in[1.5,20]$, $a_0\in[5,50]$: $24$ on-axis runs at $b=0$ and $24$ genuinely 3D $45^\circ$ off-axis runs launched at $x_0 = y_0 = 0.5 w_0/\sqrt{2}$, $u_{y0} = 2$ with nonzero $E_z$ and $B_z$, attaining $\max|B_z|\in[0.0219,3.02]$ and peak $B_z$ term fraction up to $1.395$ of $|p_-\Avec_+ + E_z\uvec_\perp + cB_z(\uvec_\perp\times\zhat)|$), the exact along-trajectory $\tilde p_-$ identity~\eqref{eq:lc_fwd} holds to relative error $\le 4.45\times 10^{-10}$ overall ($\le 1.77\times 10^{-10}$ across the $24$ off-axis 3D $B_z\neq 0$ runs); at $w_0=20\lambda_0$ on-axis ($b=0$), the four runs' light-cone inverse-$p_-$ loss ratios $\Delta(1/p_-)/\Delta(1/p_-)_{1\mathrm{D}}$ (evaluated over each trajectory's phase interval against Di~Piazza's 1D integral~\cite{DiPiazza2008}) converge to $0.9999990$--$0.9999991$.
+\item \emph{Strong-Field QED Scaling, Exact-Bessel Corners, Bounded-$B$/$\kappa$ Ceilings, and Step Refinement (Exps~5 and~6, Figure~\ref{fig:qed}).} Numerical quadrature of~\eqref{eq:gaunt} confirms $g(10^{-7}) = 0.9999994$ and $\chi^{4/3}g(\chi)/c_Q \to 1$ (relative error $\le 8.34\times 10^{-4}$ at $\chi=10^5$); the $1{,}001$-knot piecewise-cubic Gaunt spline evaluated on both CPU and GPU is verified against exact Bessel quadrature to a sampled maximum relative error $\le 5.03\times 10^{-10} < 10^{-9}$ across $1{,}000$ validation points in $\chi\in[10^{-6},10^6]$. On circular orbits spanning ten decades of $E_0$, equilibrium Lorentz factors cross smoothly from classical $E_0^{1/4}$ to Theorem~\ref{thm:qed}(b)(i)'s $E_0^{3/4}$ asymptote (ratio $1.000365$ at $\chi=2.25\times 10^5$). Across $27$ sharp-corner ODE integrations ($\Gamma\in\{10^3,10^4,10^5\}$, $\delta/R\in[10^{-6},10^{-1}]$, $\theta=\pi/3$, \texttt{DOP853} \texttt{rtol}=$10^{-11}$) evaluating the exact $t=3\chi y$ transformed Bessel integral for $g(\chi)$ at every step with zero high-$\chi$ asymptotic cutoff up to $\chi=10^{10}$, QED corner losses vanish as $\delta^{1/3}$ strictly beneath~\eqref{eq:corner_qed} ($0/27$ violations at tolerance $10^{-9}$, max loss-to-bound ratio $\le 0.982$). On GPU, $12{,}000$ 3D bounded-$|\Bvec|$ Model~3 trajectories inside $\overline{B_R}$ satisfy Theorem~\ref{thm:qed}(b)(iii) with $0$ violations (tolerance $10^{-5}$, overall max ratio $\le 0.248$ at $\chi_{\max}=0.242$, and max ratio $\le 0.190$ at the highest-$\chi$ configuration $\chi_{\max}=32.3$); on CPU (Exp~6), $200$ Model~3 trajectories strictly enforcing prescribed curvature caps $\kappa(s)\le\kappa_{\max}$ at every step from $t=0$ ($\max\kappa/\kappa_{\max} = 0.900 \le 1$, $0/200$ cap violations, huge parallel $B_\parallel = 5000$) satisfy Theorem~\ref{thm:qed}(b)(iv) ($\Phihat_\kappa$) with $0/200$ violations (tolerance $10^{-6}$, $\max\gamma/\gamma_{\mathrm{ceil},\kappa}\le 0.344$; a check of the bound and not of its sharpness). Finally, same-method split-integrator step-refinement suites ($\Delta t, \Delta t/2, \Delta t/4, \Delta t/10$ using the Boris+$\coth$ split integrator with frozen per-step drag coefficient, smooth $\tanh$ betatron profile, and the time horizons and amplitudes of the main runs) check that the computed orbits stay below the ceilings (and not that the orbits have converged, as all four step sizes $\Delta t$ through $\Delta t/10$ under-resolve the largest gyration frequencies at peak $B$) on $50$ strong-$B$ Exp~1 trajectories ($\eta=0.01$, $B\le 5\times 10^4$, $T=604$; ensemble maxima $6.77, 9.85, 11.78, 11.16$ vs.\ ceiling $509.8$, all $\le 0.024$ of the ceiling, median $\Delta t/4$-vs-$\Delta t/10$ spread $4.6\%$) and $50$ Exp~5 bounded-$B$ trajectories ($E_0=2000, B_0=4\times 10^4, \gamma_0=2$ vs.\ $\gamma_0=5$ in the main Exp~5 bounded-$B$ ensemble, $T=6$; ensemble maxima $1293, 1312, 1477, 1620$ vs.\ ceiling $11{,}876$, all $\le 0.137$ of the ceiling, median spread $7.8\%$), recording $0$ violations across all four step sizes.
+\end{enumerate}
+
+\FloatBarrier
+\begin{thebibliography}{54}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Landau and Lifshitz(1975)]{LandauLifshitz1975}
+L.~D. Landau and E.~M. Lifshitz.
+\newblock \emph{The Classical Theory of Fields}.
+\newblock Butterworth-Heinemann, Oxford, 4th edition, 1975.
+
+\bibitem[Jackson(1999)]{Jackson1999}
+J.~D. Jackson.
+\newblock \emph{Classical Electrodynamics}.
+\newblock Wiley, New York, 3rd edition, 1999.
+
+\bibitem[Gonoskov et~al.(2022)Gonoskov, Blackburn, Marklund, and
+  Bulanov]{Gonoskov2022}
+A.~Gonoskov, T.~G. Blackburn, M.~Marklund, and S.~S. Bulanov.
+\newblock Charged particle motion and radiation in strong electromagnetic
+  fields.
+\newblock \emph{Reviews of Modern Physics}, 94:\penalty0 045001, 2022.
+\newblock \doi{10.1103/RevModPhys.94.045001}.
+
+\bibitem[Assmann et~al.(2005)]{Assmann2005}
+R.~Assmann et~al.
+\newblock Calibration of centre-of-mass energies at {LEP2} for a precise
+  measurement of the {W} boson mass.
+\newblock \emph{The European Physical Journal C}, 39:\penalty0 253--292, 2005.
+\newblock \doi{10.1140/epjc/s2004-02108-8}.
+
+\bibitem[Abada et~al.(2019)]{Abada2019}
+A.~Abada et~al.
+\newblock {FCC-ee}: The lepton collider.
+\newblock \emph{The European Physical Journal Special Topics}, 228:\penalty0
+  261--623, 2019.
+\newblock \doi{10.1140/epjst/e2019-900045-4}.
+
+\bibitem[{LHAASO Collaboration}(2021)]{LHAASO2021Crab}
+{LHAASO Collaboration}.
+\newblock {Peta--electron volt} gamma-ray emission from the {Crab Nebula}.
+\newblock \emph{Science}, 373:\penalty0 425--430, 2021.
+\newblock \doi{10.1126/science.abg5137}.
+
+\bibitem[{H.E.S.S. Collaboration}(2023)]{HESS2023Vela}
+{H.E.S.S. Collaboration}.
+\newblock Discovery of a radiation component from the {Vela} pulsar reaching 20
+  teraelectronvolts.
+\newblock \emph{Nature Astronomy}, 7:\penalty0 1341--1350, 2023.
+\newblock \doi{10.1038/s41550-023-02052-3}.
+
+\bibitem[Abdo et~al.(2011)]{Abdo2011}
+A.~A. Abdo et~al.
+\newblock Gamma-ray flares from the {Crab Nebula}.
+\newblock \emph{Science}, 331:\penalty0 739--742, 2011.
+\newblock \doi{10.1126/science.1199705}.
+
+\bibitem[Tavani et~al.(2011)]{Tavani2011}
+M.~Tavani et~al.
+\newblock Discovery of powerful gamma-ray flares from the {Crab Nebula}.
+\newblock \emph{Science}, 331:\penalty0 736--739, 2011.
+\newblock \doi{10.1126/science.1200083}.
+
+\bibitem[Buehler et~al.(2012)]{Buehler2012}
+R.~Buehler et~al.
+\newblock Gamma-ray activity in the {Crab Nebula}: The exceptional flare of
+  2011 {April}.
+\newblock \emph{The Astrophysical Journal}, 749:\penalty0 26, 2012.
+\newblock \doi{10.1088/0004-637X/749/1/26}.
+
+\bibitem[Mayer et~al.(2013)Mayer, Buehler, Hays, Blandford, Funk, Hewitt, Hill,
+  Kerr, and Rolf]{Mayer2013}
+M.~Mayer, R.~Buehler, E.~Hays, R.~Blandford, S.~Funk, J.~W. Hewitt, A.~B. Hill,
+  M.~Kerr, and J.~Rolf.
+\newblock Rapid gamma-ray flux variability during the 2013 {March} {Crab
+  Nebula} flare.
+\newblock \emph{The Astrophysical Journal Letters}, 775:\penalty0 L37, 2013.
+\newblock \doi{10.1088/2041-8205/775/2/L37}.
+
+\bibitem[Tamburini et~al.(2010)Tamburini, Pegoraro, Di~Piazza, Keitel, and
+  Macchi]{Tamburini2010}
+M.~Tamburini, F.~Pegoraro, A.~Di~Piazza, C.~H. Keitel, and A.~Macchi.
+\newblock Radiation reaction effects on radiation pressure acceleration.
+\newblock \emph{New Journal of Physics}, 12:\penalty0 123005, 2010.
+\newblock \doi{10.1088/1367-2630/12/12/123005}.
+
+\bibitem[Tamburini et~al.(2011)Tamburini, Pegoraro, Di~Piazza, Keitel,
+  Liseykina, and Macchi]{Tamburini2011}
+M.~Tamburini, F.~Pegoraro, A.~Di~Piazza, C.~H. Keitel, T.~V. Liseykina, and
+  A.~Macchi.
+\newblock Radiation reaction effects on electron nonlinear dynamics and ion
+  acceleration in laser--solid interaction.
+\newblock \emph{Nuclear Instruments and Methods in Physics Research Section A},
+  653:\penalty0 181--185, 2011.
+\newblock \doi{10.1016/j.nima.2010.12.056}.
+
+\bibitem[Burton and Noble(2014)]{BurtonNoble2014}
+D.~A. Burton and A.~Noble.
+\newblock Aspects of electromagnetic radiation reaction in strong fields.
+\newblock \emph{Contemporary Physics}, 55:\penalty0 110--121, 2014.
+\newblock \doi{10.1080/00107514.2014.886840}.
+
+\bibitem[Cole et~al.(2018)]{Cole2018}
+J.~M. Cole et~al.
+\newblock Experimental evidence of radiation reaction in the collision of a
+  high-intensity laser pulse with a laser-wakefield accelerated electron beam.
+\newblock \emph{Physical Review X}, 8:\penalty0 011020, 2018.
+\newblock \doi{10.1103/PhysRevX.8.011020}.
+
+\bibitem[Poder et~al.(2018)]{Poder2018}
+K.~Poder et~al.
+\newblock Experimental signatures of the quantum nature of radiation reaction
+  in the field of an ultraintense laser.
+\newblock \emph{Physical Review X}, 8:\penalty0 031004, 2018.
+\newblock \doi{10.1103/PhysRevX.8.031004}.
+
+\bibitem[{National Research Council}(2003)]{NRC2003Quarks}
+{National Research Council}.
+\newblock \emph{Connecting Quarks with the Cosmos: Eleven Science Questions for
+  the New Century}.
+\newblock The National Academies Press, Washington, DC, 2003.
+\newblock ISBN 978-0-309-07406-3.
+\newblock \doi{10.17226/10079}.
+
+\bibitem[Hillas(1984)]{Hillas1984}
+A.~M. Hillas.
+\newblock The origin of ultra-high-energy cosmic rays.
+\newblock \emph{Annual Review of Astronomy and Astrophysics}, 22:\penalty0
+  425--444, 1984.
+\newblock \doi{10.1146/annurev.aa.22.090184.002233}.
+
+\bibitem[Goel(2026)]{GoelHillas2026}
+D.~Goel.
+\newblock {Hillas's} (1984) criterion becomes an exact law: The highest energy
+  that electromagnetic fields can give a particle.
+\newblock Preprint, 2026.
+
+\bibitem[Di~Piazza(2008)]{DiPiazza2008}
+A.~Di~Piazza.
+\newblock Exact solution of the {Landau--Lifshitz} equation in a plane wave.
+\newblock \emph{Letters in Mathematical Physics}, 83:\penalty0 305--313, 2008.
+\newblock \doi{10.1007/s11005-008-0228-9}.
+
+\bibitem[Yaremko(2013)]{Yaremko2013}
+Yu. Yaremko.
+\newblock Exact solution to the {Landau--Lifshitz} equation in a constant
+  electromagnetic field.
+\newblock \emph{Journal of Mathematical Physics}, 54:\penalty0 092901, 2013.
+\newblock \doi{10.1063/1.4820131}.
+
+\bibitem[Ekman et~al.(2021)Ekman, Heinzl, and Ilderton]{Ekman2021}
+R.~Ekman, T.~Heinzl, and A.~Ilderton.
+\newblock Exact solutions in radiation reaction and the radiation-free
+  direction.
+\newblock \emph{New Journal of Physics}, 23:\penalty0 055001, 2021.
+\newblock \doi{10.1088/1367-2630/abfab2}.
+
+\bibitem[Kazinski(2013)]{Kazinski2013}
+P.~O. Kazinski.
+\newblock Radiation of de-excited electrons at large times in a strong
+  electromagnetic plane wave.
+\newblock \emph{Annals of Physics}, 339:\penalty0 430--459, 2013.
+\newblock \doi{10.1016/j.aop.2013.09.016}.
+
+\bibitem[Aharonian et~al.(2002)Aharonian, Belyanin, Derishev, Kocharovsky, and
+  Kocharovsky]{Aharonian2002}
+F.~A. Aharonian, A.~A. Belyanin, E.~V. Derishev, V.~V. Kocharovsky, and Vl.~V.
+  Kocharovsky.
+\newblock Constraints on the extremely high-energy cosmic ray accelerators from
+  classical electrodynamics.
+\newblock \emph{Physical Review D}, 66:\penalty0 023005, 2002.
+\newblock \doi{10.1103/PhysRevD.66.023005}.
+
+\bibitem[Medvedev(2003)]{Medvedev2003}
+M.~V. Medvedev.
+\newblock Constraint on electromagnetic acceleration of highest energy cosmic
+  rays.
+\newblock \emph{Physical Review E}, 67:\penalty0 045401, 2003.
+\newblock \doi{10.1103/PhysRevE.67.045401}.
+
+\bibitem[Ptitsyna and Troitsky(2010)]{PtitsynaTroitsky2010}
+K.~V. Ptitsyna and S.~V. Troitsky.
+\newblock Physical conditions in potential accelerators of ultra-high-energy
+  cosmic rays: updated {Hillas} plot and radiation-loss constraints.
+\newblock \emph{Physics-Uspekhi}, 53:\penalty0 691--701, 2010.
+\newblock \doi{10.3367/UFNe.0180.201007c.0723}.
+
+\bibitem[Chakerian(1962)]{Chakerian1962}
+G.~D. Chakerian.
+\newblock An inequality for closed space curves.
+\newblock \emph{Pacific Journal of Mathematics}, 12\penalty0 (1):\penalty0
+  53--57, 1962.
+\newblock \doi{10.2140/pjm.1962.12.53}.
+
+\bibitem[Chakerian(1964)]{Chakerian1964}
+G.~D. Chakerian.
+\newblock On some geometric inequalities.
+\newblock \emph{Proceedings of the American Mathematical Society}, 15\penalty0
+  (6):\penalty0 886--888, 1964.
+\newblock \doi{10.1090/S0002-9939-1964-0170273-X}.
+
+\bibitem[Buck and Simon(2007)]{BuckSimon2007}
+Gregory~R. Buck and Jonathan~K. Simon.
+\newblock Total curvature and packing of knots.
+\newblock \emph{Topology and its Applications}, 154:\penalty0 192--204, 2007.
+\newblock \doi{10.1016/j.topol.2006.04.002}.
+
+\bibitem[Sullivan(2008)]{Sullivan2008}
+John~M. Sullivan.
+\newblock Curves of finite total curvature.
+\newblock In \emph{Discrete Differential Geometry}, pages 137--161.
+  Birkh{\"a}user, 2008.
+\newblock \doi{10.1007/978-3-7643-8621-4_7}.
+
+\bibitem[Guilbert et~al.(1983)Guilbert, Fabian, and Rees]{Guilbert1983}
+P.~W. Guilbert, A.~C. Fabian, and M.~J. Rees.
+\newblock Spectral and variability constraints on compact sources.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society},
+  205:\penalty0 593--603, 1983.
+\newblock \doi{10.1093/mnras/205.3.593}.
+
+\bibitem[de~Jager and Harding(1992)]{deJager1992}
+O.~C. de~Jager and A.~K. Harding.
+\newblock The expected high-energy to ultra-high-energy gamma-ray spectrum of
+  the {Crab Nebula}.
+\newblock \emph{The Astrophysical Journal}, 396:\penalty0 161--172, 1992.
+\newblock \doi{10.1086/171706}.
+
+\bibitem[Uzdensky et~al.(2011)Uzdensky, Cerutti, and Begelman]{Uzdensky2011}
+D.~A. Uzdensky, B.~Cerutti, and M.~C. Begelman.
+\newblock Reconnection-powered linear accelerator and gamma-ray flares in the
+  {Crab Nebula}.
+\newblock \emph{The Astrophysical Journal Letters}, 737:\penalty0 L40, 2011.
+\newblock \doi{10.1088/2041-8205/737/2/L40}.
+
+\bibitem[Cerutti et~al.(2013)Cerutti, Werner, Uzdensky, and
+  Begelman]{Cerutti2013}
+B.~Cerutti, G.~R. Werner, D.~A. Uzdensky, and M.~C. Begelman.
+\newblock Simulations of particle acceleration beyond the classical synchrotron
+  burnoff limit in magnetic reconnection: An explanation of the {Crab} flares.
+\newblock \emph{The Astrophysical Journal}, 770:\penalty0 147, 2013.
+\newblock \doi{10.1088/0004-637X/770/2/147}.
+
+\bibitem[Lobo and Harko(2026)]{LoboHarko2026}
+F.~S.~N. Lobo and T.~Harko.
+\newblock Radiation reaction in the classical relativistic {St{\o}rmer}
+  problem.
+\newblock arXiv:2608.03310, 2026.
+
+\bibitem[Erber(1966)]{Erber1966}
+T.~Erber.
+\newblock High-energy electromagnetic conversion processes in intense magnetic
+  fields.
+\newblock \emph{Reviews of Modern Physics}, 38:\penalty0 626--659, 1966.
+\newblock \doi{10.1103/RevModPhys.38.626}.
+
+\bibitem[Ritus(1985)]{Ritus1985}
+V.~I. Ritus.
+\newblock Quantum effects of the interaction of elementary particles with an
+  intense electromagnetic field.
+\newblock \emph{Journal of Soviet Laser Research}, 6:\penalty0 497--617, 1985.
+\newblock \doi{10.1007/BF01120220}.
+
+\bibitem[Blackburn(2020)]{Blackburn2020}
+T.~G. Blackburn.
+\newblock Radiation reaction in electron--beam interactions with high-intensity
+  lasers.
+\newblock \emph{Reviews of Modern Plasma Physics}, 4:\penalty0 5, 2020.
+\newblock \doi{10.1007/s41614-020-0042-0}.
+
+\bibitem[Evans(2010)]{Evans2010}
+L.~C. Evans.
+\newblock \emph{Partial Differential Equations}.
+\newblock American Mathematical Society, Providence, 2nd edition, 2010.
+
+\bibitem[Berestetskii et~al.(1982)Berestetskii, Lifshitz, and
+  Pitaevskii]{Berestetskii1982}
+V.~B. Berestetskii, E.~M. Lifshitz, and L.~P. Pitaevskii.
+\newblock \emph{Quantum Electrodynamics}.
+\newblock Pergamon Press, Oxford, 2nd edition, 1982.
+
+\bibitem[Rudin(1976)]{Rudin1976}
+W.~Rudin.
+\newblock \emph{Principles of Mathematical Analysis}.
+\newblock McGraw-Hill, New York, 3rd edition, 1976.
+
+\bibitem[Billing(2015)]{Billing2015}
+M.~G. Billing.
+\newblock The conversion of {CESR} to operate as the {Test} {Accelerator},
+  {CesrTA}: Part 1: Overview.
+\newblock \emph{Journal of Instrumentation}, 10:\penalty0 P07012, 2015.
+\newblock \doi{10.1088/1748-0221/10/07/P07012}.
+
+\bibitem[Akai et~al.(2018)Akai, Furukawa, and Koiso]{Akai2018}
+K.~Akai, K.~Furukawa, and H.~Koiso.
+\newblock {SuperKEKB} collider.
+\newblock \emph{Nuclear Instruments and Methods in Physics Research Section A},
+  907:\penalty0 188--199, 2018.
+\newblock \doi{10.1016/j.nima.2018.08.017}.
+
+\bibitem[Raimondi and Liuzzo(2023)]{Raimondi2023}
+P.~Raimondi and S.~M. Liuzzo.
+\newblock Toward a diffraction limited light source.
+\newblock \emph{Physical Review Accelerators and Beams}, 26:\penalty0 021601,
+  2023.
+\newblock \doi{10.1103/PhysRevAccelBeams.26.021601}.
+
+\bibitem[Balewski et~al.(2004)Balewski, Brefeld, Decking, Franz,
+  R{\"o}hlsberger, and Weckert]{Balewski2004}
+K.~Balewski, W.~Brefeld, W.~Decking, H.~Franz, R.~R{\"o}hlsberger, and
+  E.~Weckert.
+\newblock {PETRA III}: A new high brilliance synchrotron radiation source at
+  {DESY}.
+\newblock In \emph{AIP Conference Proceedings}, volume 705, pages 73--76, 2004.
+\newblock \doi{10.1063/1.1757737}.
+
+\bibitem[Kafexhiu et~al.(2014)Kafexhiu, Aharonian, Taylor, and
+  Vila]{Kafexhiu2014}
+E.~Kafexhiu, F.~Aharonian, A.~M. Taylor, and G.~S. Vila.
+\newblock Parametrization of gamma-ray production cross sections for $pp$
+  interactions in a broad proton energy range from the kinematic threshold to
+  {PeV} energies.
+\newblock \emph{Physical Review D}, 90:\penalty0 123014, 2014.
+\newblock \doi{10.1103/PhysRevD.90.123014}.
+
+\bibitem[{Event Horizon Telescope Collaboration}(2021)]{EHT2021M87}
+{Event Horizon Telescope Collaboration}.
+\newblock First {M87} {Event Horizon Telescope} results. {VIII}. {Magnetic
+  Field Structure near the Event Horizon}.
+\newblock \emph{The Astrophysical Journal Letters}, 910:\penalty0 L13, 2021.
+\newblock \doi{10.3847/2041-8213/abe4de}.
+
+\bibitem[Abeysekara et~al.(2020)]{Abeysekara2020CasA}
+A.~U. Abeysekara et~al.
+\newblock Evidence for proton acceleration up to {TeV} energies based on
+  {VERITAS} and {Fermi-LAT} observations of the {Cas A} {SNR}.
+\newblock \emph{The Astrophysical Journal}, 894:\penalty0 51, 2020.
+\newblock \doi{10.3847/1538-4357/ab8310}.
+
+\bibitem[Cao et~al.(2021)]{Cao2021LHAASO}
+Z.~Cao et~al.
+\newblock Ultrahigh-energy photons up to 1.4 petaelectronvolts from 12
+  $\gamma$-ray {Galactic} sources.
+\newblock \emph{Nature}, 594:\penalty0 33--36, 2021.
+\newblock \doi{10.1038/s41586-021-03498-z}.
+
+\bibitem[{MAGIC Collaboration}(2016)]{MAGIC2016Crab}
+{MAGIC Collaboration}.
+\newblock Teraelectronvolt pulsed emission from the {Crab Pulsar} detected by
+  {MAGIC}.
+\newblock \emph{Astronomy \& Astrophysics}, 585:\penalty0 A133, 2016.
+\newblock \doi{10.1051/0004-6361/201526853}.
+
+\bibitem[{H.E.S.S. Collaboration}(2018)]{HESS2018RXJ1713}
+{H.E.S.S. Collaboration}.
+\newblock {H.E.S.S.} observations of {RX J1713.7$-$3946} with improved angular
+  and spectral resolution: Evidence for gamma-ray emission extending beyond the
+  {X}-ray emitting shell.
+\newblock \emph{Astronomy \& Astrophysics}, 612:\penalty0 A6, 2018.
+\newblock \doi{10.1051/0004-6361/201629790}.
+
+\bibitem[Arnold(1992)]{Arnold1992}
+V.~I. Arnold.
+\newblock \emph{Ordinary Differential Equations}.
+\newblock Springer, Berlin, 3rd edition, 1992.
+
+\bibitem[{NIST Digital Library of Mathematical Functions}(2024)]{DLMF}
+{NIST Digital Library of Mathematical Functions}.
+\newblock {NIST} {Digital Library of Mathematical Functions}, release 1.2.0.
+\newblock \url{https://dlmf.nist.gov/}, 2024.
+
+\bibitem[Rudin(1987)]{Rudin1987}
+W.~Rudin.
+\newblock \emph{Real and Complex Analysis}.
+\newblock McGraw-Hill, New York, 3rd edition, 1987.
+
+\end{thebibliography}
+
+\end{document}
