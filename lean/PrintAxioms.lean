@@ -1,0 +1,57 @@
+-- Copyright (C) Dave Goel 2026--now. See LICENSE.
+module
+
+public import RadiationReaction
+
+/-!
+Type checks and axiom printouts of all 20 compared public paper statements in
+`RadiationReaction.Paper.Statements`, plus the compiled non-vacuity witnesses
+in `RadiationReaction.Witnesses`. Every statement depends solely on Lean's
+three standard axioms.
+-/
+
+#check @RadiationReaction.lemma_4_1_ball_curvature
+#print axioms RadiationReaction.lemma_4_1_ball_curvature
+#check @RadiationReaction.theorem_1_phiHat_bijection
+#print axioms RadiationReaction.theorem_1_phiHat_bijection
+#check @RadiationReaction.theorem_1a_hillas_model1
+#print axioms RadiationReaction.theorem_1a_hillas_model1
+#check @RadiationReaction.theorem_1a_sharpness_and_tightness
+#print axioms RadiationReaction.theorem_1a_sharpness_and_tightness
+#check @RadiationReaction.theorem_1b_hillas_model2
+#print axioms RadiationReaction.theorem_1b_hillas_model2
+#check @RadiationReaction.theorem_2_part1_gamma_cancellation
+#print axioms RadiationReaction.theorem_2_part1_gamma_cancellation
+#check @RadiationReaction.theorem_2_part2_ideal_mhd
+#print axioms RadiationReaction.theorem_2_part2_ideal_mhd
+#check @RadiationReaction.theorem_2_part3_full_ll
+#print axioms RadiationReaction.theorem_2_part3_full_ll
+#check @RadiationReaction.theorem_2_part4_escape_alternatives
+#print axioms RadiationReaction.theorem_2_part4_escape_alternatives
+#check @RadiationReaction.theorem_3a_pure_magnetic_cooling
+#print axioms RadiationReaction.theorem_3a_pure_magnetic_cooling
+#check @RadiationReaction.theorem_3b_geometric_cooling
+#print axioms RadiationReaction.theorem_3b_geometric_cooling
+#check @RadiationReaction.theorem_3c_driven_dwell_ceiling
+#print axioms RadiationReaction.theorem_3c_driven_dwell_ceiling
+#check @RadiationReaction.theorem_4a_phase_space_contraction
+#print axioms RadiationReaction.theorem_4a_phase_space_contraction
+#check @RadiationReaction.theorem_4b_lightcone_law
+#print axioms RadiationReaction.theorem_4b_lightcone_law
+#check @RadiationReaction.remark_3_1_holomorphic_vacuum_maxwell
+#print axioms RadiationReaction.remark_3_1_holomorphic_vacuum_maxwell
+#check @RadiationReaction.theorem_5a_gaunt_monotonicity
+#print axioms RadiationReaction.theorem_5a_gaunt_monotonicity
+#check @RadiationReaction.theorem_5b_i_circular_scaling
+#print axioms RadiationReaction.theorem_5b_i_circular_scaling
+#check @RadiationReaction.theorem_5b_ii_sharp_corner
+#print axioms RadiationReaction.theorem_5b_ii_sharp_corner
+#check @RadiationReaction.theorem_5b_iii_qed_bounded_B
+#print axioms RadiationReaction.theorem_5b_iii_qed_bounded_B
+#check @RadiationReaction.theorem_5b_iv_qed_bounded_curvature
+#print axioms RadiationReaction.theorem_5b_iv_qed_bounded_curvature
+
+#check @RadiationReaction.witness_rectilinear_moving
+#print axioms RadiationReaction.witness_rectilinear_moving
+#check @RadiationReaction.witness_vacuum_plane_wave
+#print axioms RadiationReaction.witness_vacuum_plane_wave

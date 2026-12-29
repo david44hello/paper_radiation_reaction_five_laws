@@ -1,0 +1,32 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "RadiationReaction.lemma_4_1_ball_curvature",
+    "RadiationReaction.theorem_1_phiHat_bijection",
+    "RadiationReaction.theorem_1a_hillas_model1",
+    "RadiationReaction.theorem_1a_sharpness_and_tightness",
+    "RadiationReaction.theorem_1b_hillas_model2",
+    "RadiationReaction.theorem_2_part1_gamma_cancellation",
+    "RadiationReaction.theorem_2_part2_ideal_mhd",
+    "RadiationReaction.theorem_2_part3_full_ll",
+    "RadiationReaction.theorem_2_part4_escape_alternatives",
+    "RadiationReaction.theorem_3a_pure_magnetic_cooling",
+    "RadiationReaction.theorem_3b_geometric_cooling",
+    "RadiationReaction.theorem_3c_driven_dwell_ceiling",
+    "RadiationReaction.theorem_4a_phase_space_contraction",
+    "RadiationReaction.theorem_4b_lightcone_law",
+    "RadiationReaction.remark_3_1_holomorphic_vacuum_maxwell",
+    "RadiationReaction.theorem_5a_gaunt_monotonicity",
+    "RadiationReaction.theorem_5b_i_circular_scaling",
+    "RadiationReaction.theorem_5b_ii_sharp_corner",
+    "RadiationReaction.theorem_5b_iii_qed_bounded_B",
+    "RadiationReaction.theorem_5b_iv_qed_bounded_curvature"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
