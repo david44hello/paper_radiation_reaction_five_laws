@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-30 22:55:19 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 95b6991b2036d62a5470af33e2117ef5fa85e2b1f06ed991a63f372ba72d3a63
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-30 22:55:06 UTC (signed by DigiCert, serial 0x8A9F5A194E1575C36F232F2A3635E420; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-30 22:55 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #982373 at 2026-12-30 23:09:42 UTC (block hash 0000000000000000000049358b9c545d205cab2402355d1e168a3f709e12a475; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 95b6991b2036d62a5470af33e2117ef5fa85e2b1f06ed991a63f372ba72d3a63) at 2026-12-30 22:55:06 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): radiation_reaction_five_laws_v2.pdf.tsr certifies radiation_reaction_five_laws_v2.pdf (SHA-256 f34870000f4fb0a37e70dd8b82f3008f0d4656218f8abc46c4f0aa4cff8ae651) at 2026-12-30 22:55:06 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 95b6991b2036d62a5470af33e2117ef5fa85e2b1f06ed991a63f372ba72d3a63) — Pending Bitcoin confirmation — submitted 2026-12-30 22:55 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): radiation_reaction_five_laws_v2.pdf.ots certifies radiation_reaction_five_laws_v2.pdf (SHA-256 f34870000f4fb0a37e70dd8b82f3008f0d4656218f8abc46c4f0aa4cff8ae651) — Pending Bitcoin confirmation — submitted 2026-12-30 22:55 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 95b6991b2036d62a5470af33e2117ef5fa85e2b1f06ed991a63f372ba72d3a63) — Confirmed in Bitcoin block #982373 at 2026-12-30 23:09:42 UTC (block 0000000000000000000049358b9c545d205cab2402355d1e168a3f709e12a475).
+- OpenTimestamps (.ots): radiation_reaction_five_laws_v2.pdf.ots certifies radiation_reaction_five_laws_v2.pdf (SHA-256 f34870000f4fb0a37e70dd8b82f3008f0d4656218f8abc46c4f0aa4cff8ae651) — Confirmed in Bitcoin block #982373 at 2026-12-30 23:09:42 UTC (block 0000000000000000000049358b9c545d205cab2402355d1e168a3f709e12a475).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
